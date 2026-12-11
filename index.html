@@ -102,6 +102,7 @@ p{margin:0}
 .pts{text-align:left;font:800 1.7rem "Baloo Bhaijaan 2",sans-serif;color:var(--acc);width:4rem;flex:none}
 .meter{flex:1 1 auto;height:1.2rem;background:var(--line);border-radius:1rem;overflow:hidden}.meter i{display:block;height:100%;border-radius:1rem;background:var(--c)}
 .note{font-size:.95rem;color:var(--mut)}
+.scr>.row.acts,.row.acts{justify-content:center}.scr>.row.acts{margin-top:1.4rem}.acts .b.p{min-width:15rem;min-height:3.8rem;font-size:1.4rem;justify-content:center}.bar .b.gl{background:var(--acc);color:#2a1433;border-color:var(--acc)}
 .emo{white-space:nowrap;font:4.2rem/1.3 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','Twemoji Mozilla',sans-serif;direction:rtl;word-spacing:-.1em}.emo.sm{font-size:3.6rem}
 .att .b{min-width:13.5rem;min-height:5.2rem;font-size:1.5rem}.b.mem{min-width:10.5rem;min-height:3.8rem;font-size:1.35rem}.b.mem .av{width:2.6rem;height:2.6rem;line-height:2.6rem;font-size:1.4rem}.att .b .av{width:3.2rem;height:3.2rem;line-height:3.2rem;font-size:1.7rem}.att small{font-size:1.1rem!important}.att .b.on{background:var(--card);color:var(--ink);border-color:var(--teal);border-width:3px}.att .b.on small{color:var(--teal)}.att .b .lbl{display:flex;flex-direction:column;align-items:flex-start;text-align:right}.att small{font-weight:500;font-size:.9rem}.b.off{background:var(--bg2);color:var(--mut);border-style:dashed}.b.off .av{opacity:.4}.b.off .lbl b{text-decoration:line-through}.b[disabled]{opacity:.4}
 .qs{list-style:none;margin:0;padding:0;font:800 3rem/1.3 "Baloo Bhaijaan 2",Tajawal,sans-serif}.qs li{margin:.2rem 0}.qs.sm{font-size:1.9rem}.qt.sm{font-size:2.4rem}
@@ -202,7 +203,7 @@ const p2=n=>(n<10?'0':'')+n,fmt=s=>p2(Math.floor(s/60))+':'+p2(s%60);
 let T=null,TO=null,acts={},backFn=null,ac=null;
 function tick(f){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=f||900;g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.08);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.09)}catch(e){}}
 
-function show(html,o={}){clearInterval(T);clearTimeout(TO);T=TO=null;app.innerHTML=html;acts=Object.assign({home:Home,board:Board,games:Games,fam:Family},o.acts||{});backFn=o.back||null;window.scrollTo(0,0);const f=app.querySelector('[data-af]')||app.querySelector('.f');if(f)f.focus({preventScroll:true})}
+function show(html,o={}){clearInterval(T);clearTimeout(TO);T=TO=null;app.innerHTML=html;if(o.back===Games&&!app.querySelector('.bar [data-a="games"]')){const r=app.querySelector('.bar .row');if(r)r.insertAdjacentHTML('afterbegin',btn('games','قائمة الألعاب','gl'))}acts=Object.assign({home:Home,board:Board,games:Games,fam:Family},o.acts||{});backFn=o.back||null;window.scrollTo(0,0);const f=app.querySelector('[data-af]')||app.querySelector('.f');if(f)f.focus({preventScroll:true})}
 const btn=(a,label,cls='',v='',extra='')=>`<button type="button" class="b f ${cls}" data-a="${a}"${v!==''?` data-v="${esc(v)}"`:''} ${extra}>${label}</button>`;
 const bar=(x='',h=1)=>`<div class="bar"><div class="brand">قعدة العيلة</div><div class="row">${x}${h?btn('home','الرئيسية'):''}</div></div>`;
 const center=(inner,x)=>`<div class="scr">${bar(x)}<div class="center">${inner}</div></div>`;
@@ -259,7 +260,7 @@ function Home(){const n=M().length;
 function Family(){const ms=M();
  show(`<div class="scr">${bar()}<h2 class="big">أفراد العيلة</h2><form class="row" data-a="add"><input class="in f" id="nm" maxlength="20" placeholder="اكتب الاسم" autocomplete="off" ${ms.length?'':'data-af'}><button type="submit" class="b f p">إضافة</button></form>
  <div class="mlist">${ms.map((m,i)=>`<div class="mrow">${av(m)}<b>${esc(m.name)}</b>${i?btn('up','لفوق','',i):''}${btn('del','حذف','',i)}</div>`).join('')||'<p class="mut">لسا ما في حدا. اكتبوا أول اسم واضغطوا إضافة.</p>'}</div>
- ${ms.length?`<div class="row">${btn('home','خلصنا','p','','data-af')}</div>`:''}<p class="note">الترتيب هون هو ترتيب الحكي بالقعدة. الأسماء بتنحفظ على هالجهاز.</p></div>`,
+ ${ms.length?`<div class="row acts">${btn('home','خلصنا','p','','data-af')}</div>`:''}<p class="note">الترتيب هون هو ترتيب الحكي بالقعدة. الأسماء بتنحفظ على هالجهاز.</p></div>`,
  {acts:{add:()=>{const v=$('#nm').value.trim();if(!v)return;const used=S.members.map(m=>m.color);S.members.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,color:COLORS.find(c=>!used.includes(c))||pick(COLORS)});save();Family();const i=$('#nm');if(i)i.focus()},
   del:i=>{const m=S.members.splice(+i,1)[0];if(m)delete S.scores[m.id];save();Family()},
   up:i=>{i=+i;if(i>0){[S.members[i-1],S.members[i]]=[S.members[i],S.members[i-1]];save()}Family();refocus('up',i-1)}},back:Home})}
@@ -270,14 +271,14 @@ function Attend(next,min,back){
  const draw=()=>{const ms=M(),p=P(),ok=p.length>=min;
   show(`<div class="scr">${bar()}<h2 class="big">مين موجود اليوم؟</h2><p class="lead mut">اكبسوا على اسم أي حدا مش موجود لتطلّعوه، واكبسوا مرة تانية لترجّعوه.</p>
   <div class="row att">${ms.map((m,j)=>btn('t',av(m)+`<span class="lbl"><b>${esc(m.name)}</b><small>${absent[m.id]?'مش موجود':'مشارك'}</small></span>`,absent[m.id]?'off':'on',m.id,!ok&&!j?'data-af':'')).join('')}</div>
-  <p class="lead">${p.length===ms.length?'كل العيلة مشاركة':`${p.length} من ${ms.length} مشاركين`}${ok?'':` · بدكم ${min} عالأقل`}</p>
-  <div class="row">${btn('go',p.length===ms.length?'كلنا موجودين، يلا':'يلا نبلّش','p','',ok?'data-af':'disabled')}${p.length<ms.length?btn('all','رجّعوا الكل'):''}</div></div>`,
+  <p class="lead" style="text-align:center">${p.length===ms.length?'كل العيلة مشاركة':`${p.length} من ${ms.length} مشاركين`}${ok?'':` · بدكم ${min} عالأقل`}</p>
+  <div class="row acts">${btn('go',p.length===ms.length?'كلنا موجودين، يلا':'يلا نبلّش','p','',ok?'data-af':'disabled')}${p.length<ms.length?btn('all','رجّعوا الكل'):''}</div></div>`,
   {acts:{t:id=>{if(absent[id])delete absent[id];else absent[id]=1;draw();refocus('t',id)},all:()=>{absent={};draw()},go:()=>{if(P().length>=min)next()}},back})};
  draw()}
 
 function SessStart(){if(!P().length)return need(1);
  const n=P().length;
- show(center(`<h2 class="big">قعدة هالأسبوع</h2><p class="mut lead">كل واحد بيجاوب عالأسئلة التلاتة. مع كل سؤال بتعملوا قرعة أو بتختاروا بينكم مين بيحكي، وما حدا بيتكرر لحتى يجاوب الكل.</p><ul class="qlist">${QS.map((q,i)=>`<li style="--qc:${q.c}"><i></i><b>${i+1}. ${q.l}:</b>&nbsp;${q.t.join(' ')}</li>`).join('')}</ul><p class="lead">${n} ${n===1?'شخص':'أشخاص'} × 3 أسئلة = ${n*QS.length} أدوار</p><div class="row">${btn('go','بلّشوا','p','','data-af')}</div>`),{acts:{go:Sess},back:Home})}
+ show(center(`<h2 class="big">قعدة هالأسبوع</h2><p class="mut lead">كل واحد بيجاوب عالأسئلة التلاتة. مع كل سؤال بتعملوا قرعة أو بتختاروا بينكم مين بيحكي، وما حدا بيتكرر لحتى يجاوب الكل.</p><ul class="qlist">${QS.map((q,i)=>`<li style="--qc:${q.c}"><i></i><b>${i+1}. ${q.l}:</b>&nbsp;${q.t.join(' ')}</li>`).join('')}</ul><p class="lead">${n} ${n===1?'شخص':'أشخاص'} × 3 أسئلة = ${n*QS.length} أدوار</p><div class="row acts">${btn('go','بلّشوا','p','','data-af')}</div>`),{acts:{go:Sess},back:Home})}
 
 function Sess(){const ms=P(),n=ms.length;let qi=0,pool=shuffle(ms),done=[],sec=0,cur=null;
  const Qn=()=>QS[qi];
@@ -321,7 +322,7 @@ function SpySetup(){const cats=Object.keys(SPY);if(P().length<5)spyN=1;
  const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">الجاسوس</h2><p class="mut lead" style="max-width:60ch">كل واحد بيشوف دوره لحاله والباقي مديرين وجوههم. الكل بيعرف الكلمة إلا الجاسوس، وهو بيحاول يكتشفها من أسئلتكم بدون ما ينكشف.</p>
  <h3>المواضيع</h3><div class="row">${cats.map(c=>btn('cat',c,spyCats.includes(c)?'on':'',c)).join('')}</div>
  ${P().length>=5?`<h3>عدد الجواسيس</h3><div class="row">${[1,2].map(x=>btn('n',x===1?'جاسوس واحد':'جاسوسين',spyN===x?'on':'',x)).join('')}</div>`:''}
- <div class="row">${btn('go','ابدأ اللعبة','p','','data-af')}</div></div>`,
+ <div class="row acts">${btn('go','ابدأ اللعبة','p','','data-af')}</div></div>`,
  {acts:{cat:c=>{if(spyCats.includes(c)){if(spyCats.length>1)spyCats=spyCats.filter(x=>x!==c)}else spyCats.push(c);draw();refocus('cat',c)},n:x=>{spyN=+x;draw();refocus('n',x)},go:SpyPlay},back:Games});
  draw()}
 
@@ -348,7 +349,7 @@ function JhnSetup(){
  const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">جماد حيوان نبات</h2><p class="lead mut" style="max-width:62ch">كل واحد معه ورقة وقلم. البرنامج بيسحب حرف، وبتكتبوا ${CATSL[jhnLang].join('، ')} بهالحرف. أول واحد بيخلّص بيقول ستوب، أو بيخلص الوقت.</p>
  <p class="lead">النقاط: جواب ما حدا غيرك كتبه <b>10</b>، جواب مكرر <b>5</b>، فاضي أو غلط <b>0</b></p>
  <h3>الحروف</h3><div class="row">${Object.keys(LETS).map(l=>btn('lg',l,jhnLang===l?'on':'',l)).join('')}</div>
- <h3>الوقت</h3><div class="row">${[60,90,120].map(t=>btn('t',t+' ثانية',jhnTime===t?'on':'',t)).join('')}</div><div class="row">${btn('go','اسحب الحرف','p','','data-af')}</div></div>`,
+ <h3>الوقت</h3><div class="row">${[60,90,120].map(t=>btn('t',t+' ثانية',jhnTime===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','اسحب الحرف','p','','data-af')}</div></div>`,
  {acts:{lg:l=>{jhnLang=l;draw();refocus('lg',l)},t:t=>{jhnTime=+t;draw();refocus('t',t)},go:JhnRound},back:Games});
  draw()}
 function JhnRound(){const AL=LETS[jhnLang],CS=CATSL[jhnLang];let pool=AL.filter(l=>usedL.indexOf(l)<0);if(!pool.length){usedL=usedL.filter(l=>AL.indexOf(l)<0);pool=AL}const L=pick(pool);usedL.push(L);
@@ -372,12 +373,12 @@ let usedW=[];
 function WordSetup(k){const g=WG[k];
  const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">${g.t}</h2><p class="lead mut" style="max-width:62ch">${g.d}</p>
  <h3>${g.h}</h3><div class="row">${Object.keys(g.L).map(l=>btn('l',l,g.lvl===l?'on':'',l)).join('')}</div>
- <h3>وقت كل دور</h3><div class="row">${[45,60,90,120].map(t=>btn('t',t+' ثانية',g.time===t?'on':'',t)).join('')}</div><div class="row">${btn('go','يلا نبلّش','p','','data-af')}</div></div>`,
+ <h3>وقت كل دور</h3><div class="row">${[45,60,90,120].map(t=>btn('t',t+' ثانية',g.time===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','يلا نبلّش','p','','data-af')}</div></div>`,
  {acts:{l:l=>{g.lvl=l;draw();refocus('l',l)},t:t=>{g.time=+t;draw();refocus('t',t)},go:()=>WordTurn(k,shuffle(P()),0)},back:Games});
  draw()}
 function WordTurn(k,order,i){const g=WG[k],m=order[i%order.length],nx=order[(i+1)%order.length];let w;
  const newWord=()=>{const all=g.L[g.lvl];let pool=all.filter(x=>usedW.indexOf(x)<0&&x!==w);if(!pool.length){usedW=usedW.filter(x=>all.indexOf(x)<0);pool=all.filter(x=>x!==w)}w=pick(pool);usedW.push(w)};newWord();
- const see=()=>show(center(`<p class="mut lead">كلمتك يا ${esc(m.name)}</p><span class="tag" style="--qc:var(--teal)">${g.lvl}</span><div class="huge">${w}</div><p class="lead mut">${g.see}</p><div class="row">${btn('go','جاهز، شغّل الوقت','p','','data-af')}${btn('swap','ما بعرفها، بدّلها')}</div>`),{acts:{go:play,swap:()=>{newWord();see()}},back:Games});
+ const see=()=>show(center(`<p class="mut lead">كلمتك يا ${esc(m.name)}</p><span class="tag" style="--qc:var(--teal)">${g.lvl}</span><div class="huge">${w}</div><p class="lead mut">${g.see}</p><div class="row acts">${btn('go','جاهز، شغّل الوقت','p','','data-af')}${btn('swap','ما بعرفها، بدّلها')}</div>`),{acts:{go:play,swap:()=>{newWord();see()}},back:Games});
  const play=()=>{show(center(`<h2 class="big">${esc(m.name)} ${g.doing}</h2><div class="huge" id="cd"></div><div class="tbar"><i id="tb"></i></div><div class="row">${btn('got','عرفوها!','p','','data-af')}${btn('give','استسلمنا')}</div>`),{acts:{got:who,give:()=>res(null)},back:Games});countdown(g.time,()=>res(null))};
  const who=()=>{clearInterval(T);addPts(m.id,1);const o=P().filter(x=>x.id!==m.id);show(center(`<h2 class="big">مين عرفها أول؟</h2>${memBtns(o,'w')}<div class="row">${btn('skip','كلنا سوا')}</div>`),{acts:{w:id=>{addPts(id,1);res(o.find(x=>x.id===id))},skip:()=>res(m)},back:Games})};
  const res=by=>show(center(`<h2 class="big">${by?`برافو! نقطة لـ ${esc(m.name)}${by.id!==m.id?` و ${esc(by.name)}`:''}`:'خلص الوقت'}</h2><p class="mut lead">الكلمة كانت</p><div class="huge">${w}</div><div class="row">${btn('next',`الدور التالي: ${esc(nx.name)}`,'p','','data-af')}${btn('board','النقاط')}${btn('games','الألعاب')}</div>`),{acts:{next:()=>WordTurn(k,order,i+1)},back:Games});
@@ -437,19 +438,19 @@ function TabooSetup(){let tm=[[],[]];const mk=()=>{tm=[[],[]];shuffle(P()).forEa
  const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">تابو</h2><p class="lead mut" style="max-width:62ch">واحد من الفريق بيشرح الكلمة لفريقه بدون ما يقول الكلمة ولا الكلمات الممنوعة تحتها. الفريق التاني بيراقب، وإذا قال كلمة ممنوعة بتنقص نقطة.</p>
  <div class="row" style="align-items:flex-start">${tm.map((t,i)=>`<div class="mrow" style="flex-direction:column;align-items:flex-start;min-width:18rem"><b style="color:${i?'var(--teal)':'var(--acc)'}">${TN[i]}</b>${t.map(m=>`<span class="nm">${av(m)}${esc(m.name)}</span>`).join('')}</div>`).join('')}</div>
  <h3>وقت كل دور</h3><div class="row">${[45,60,90].map(t=>btn('t',t+' ثانية',tabooTime===t?'on':'',t)).join('')}</div>
- <div class="row">${btn('go','يلا نبلّش','p','','data-af')}${btn('mix','بدّل الفرق')}</div></div>`,{acts:{t:t=>{tabooTime=+t;draw();refocus('t',t)},mix:()=>{mk();draw();refocus('mix','')},go:()=>TabooPlay(tm)},back:Games});
+ <div class="row acts">${btn('go','يلا نبلّش','p','','data-af')}${btn('mix','بدّل الفرق')}</div></div>`,{acts:{t:t=>{tabooTime=+t;draw();refocus('t',t)},mix:()=>{mk();draw();refocus('mix','')},go:()=>TabooPlay(tm)},back:Games});
  draw()}
 const TN=['فريق الشمس','فريق القمر'];
 function TabooPlay(tm){let ti=0,ptr=[0,0],sc=[0,0],deck=shuffle(TABOO),di=0;
  const next=()=>{if(di>=deck.length){deck=shuffle(TABOO);di=0}return deck[di++]};
  const scores=()=>`<div class="row">${TN.map((n,i)=>`<span class="tag" style="--qc:${i?'var(--teal)':'var(--acc)'}">${n}: ${sc[i]}</span>`).join('')}</div>`;
  const turn=()=>{const g=tm[ti][ptr[ti]%tm[ti].length];
-  show(center(`${scores()}<p class="lead mut">دور ${TN[ti]}</p>${av(g,'xl')}<h2 class="big">${esc(g.name)} بيشرح</h2><p class="lead">${TN[ti]} بيخمّن، و${TN[1-ti]} بيراقب الكلمات الممنوعة.</p><div class="row">${btn('go','شغّل الوقت','p','','data-af')}${btn('end','خلصنا اللعب')}</div>`),{acts:{go:()=>play(g),end:fin},back:Games})};
+  show(center(`${scores()}<p class="lead mut">دور ${TN[ti]}</p>${av(g,'xl')}<h2 class="big">${esc(g.name)} بيشرح</h2><p class="lead">${TN[ti]} بيخمّن، و${TN[1-ti]} بيراقب الكلمات الممنوعة.</p><div class="row acts">${btn('go','شغّل الوقت','p','','data-af')}${btn('end','خلصنا اللعب')}</div>`),{acts:{go:()=>play(g),end:fin},back:Games})};
  const play=g=>{let c=next(),got=0;
   const card=()=>{const e=$('#card');if(e)e.innerHTML=`<div class="huge" style="font-size:5.5rem">${c[0]}</div><p class="mut lead">ممنوع تقول:</p><div class="row">${c[1].map(w=>`<span class="tag" style="--qc:var(--pink);font-size:1.6rem">${w}</span>`).join('')}</div>`};
   show(center(`<span class="tag" style="--qc:${ti?'var(--teal)':'var(--acc)'}">${TN[ti]} · ${esc(g.name)}</span><div id="card"></div><div class="huge" id="cd" style="font-size:3.5rem"></div><div class="tbar"><i id="tb"></i></div><div class="row">${btn('ok','صح!','p','','data-af')}${btn('bad','قال كلمة ممنوعة')}${btn('skip','تخطّي')}</div>`),
   {acts:{ok:()=>{sc[ti]++;got++;addPts(g.id,1);c=next();card()},bad:()=>{sc[ti]--;c=next();card()},skip:()=>{c=next();card()}},back:Games});card();
-  countdown(tabooTime,()=>{ptr[ti]++;ti=1-ti;show(center(`<h2 class="big">خلص الوقت!</h2><p class="lead">${esc(g.name)} شرح ${got} ${got===1?'كلمة':'كلمات'}</p>${scores()}<div class="row">${btn('go',`الدور لـ ${TN[ti]}`,'p','','data-af')}${btn('end','خلصنا اللعب')}</div>`),{acts:{go:turn,end:fin},back:Games})})};
+  countdown(tabooTime,()=>{ptr[ti]++;ti=1-ti;show(center(`<h2 class="big">خلص الوقت!</h2><p class="lead">${esc(g.name)} شرح ${got} ${got===1?'كلمة':'كلمات'}</p>${scores()}<div class="row acts">${btn('go',`الدور لـ ${TN[ti]}`,'p','','data-af')}${btn('end','خلصنا اللعب')}</div>`),{acts:{go:turn,end:fin},back:Games})})};
  const fin=()=>show(center(`${scores()}<h2 class="huge" style="font-size:5rem">${sc[0]===sc[1]?'تعادل!':`ربح ${TN[sc[0]>sc[1]?0:1]}`}</h2>${endRow('لعبة جديدة')}`),{acts:{again:TabooSetup},back:Games});
  turn()}
 
@@ -468,7 +469,7 @@ let chainCat='أي كلمة',chainTime=15;
 function ChainSetup(){
  const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">كلمة من آخر حرف</h2><p class="lead mut" style="max-width:62ch">بالدور، كل واحد بيقول كلمة بتبلّش بآخر حرف من الكلمة اللي قبلها. اللي بيخلص وقته أو بيغلط أو بيكرر كلمة، بيطلع. آخر واحد بيضل هو البطل.</p>
  <h3>نوع الكلمات</h3><div class="row">${CHAIN_CATS.map(c=>btn('c',c,chainCat===c?'on':'',c)).join('')}</div>
- <h3>وقت كل دور</h3><div class="row">${[10,15,20].map(t=>btn('t',t+' ثانية',chainTime===t?'on':'',t)).join('')}</div><div class="row">${btn('go','يلا نبلّش','p','','data-af')}</div></div>`,
+ <h3>وقت كل دور</h3><div class="row">${[10,15,20].map(t=>btn('t',t+' ثانية',chainTime===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','يلا نبلّش','p','','data-af')}</div></div>`,
  {acts:{c:c=>{chainCat=c;draw();refocus('c',c)},t:t=>{chainTime=+t;draw();refocus('t',t)},go:ChainPlay},back:Games});
  draw()}
 function ChainPlay(){const al=shuffle(P());let idx=0,first=true;const L=pick(LET.filter(x=>x!=='ا'&&x!=='ي'&&x!=='و'));
@@ -487,18 +488,18 @@ let guessCats=['حيوانات','مهن','أغراض البيت'],guessTime=90;
 function GuessSetup(){const cats=Object.keys(SPY);
  const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">مين أنا؟</h2><p class="lead mut" style="max-width:62ch">واحد بيدير ضهره للشاشة، والباقي بيشوفوا الكلمة. هو بيسأل أسئلة جوابها نعم أو لا (أنا حيوان؟ بعيش بالبحر؟) لحتى يعرف شو هو قبل ما يخلص الوقت.</p>
  <h3>المواضيع</h3><div class="row">${cats.map(c=>btn('cat',c,guessCats.indexOf(c)>-1?'on':'',c)).join('')}</div>
- <h3>الوقت</h3><div class="row">${[60,90,120].map(t=>btn('t',t+' ثانية',guessTime===t?'on':'',t)).join('')}</div><div class="row">${btn('go','يلا نبلّش','p','','data-af')}</div></div>`,
+ <h3>الوقت</h3><div class="row">${[60,90,120].map(t=>btn('t',t+' ثانية',guessTime===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','يلا نبلّش','p','','data-af')}</div></div>`,
  {acts:{cat:c=>{if(guessCats.indexOf(c)>-1){if(guessCats.length>1)guessCats=guessCats.filter(x=>x!==c)}else guessCats.push(c);draw();refocus('cat',c)},t:t=>{guessTime=+t;draw();refocus('t',t)},go:()=>GuessTurn(shuffle(P()),0)},back:Games});
  draw()}
 function GuessTurn(order,i){const g=order[i%order.length],nx=order[(i+1)%order.length],cat=pick(guessCats);let w=pick(SPY[cat]);
  const res=ok=>show(center(`<h2 class="big">${ok?`برافو ${esc(g.name)}! +1`:'ما عرفها'}</h2><p class="lead mut">${cat}</p><div class="huge">${w}</div><div class="row">${btn('n',`الدور لـ ${esc(nx.name)}`,'p','','data-af')}${btn('games','الألعاب')}</div>`),{acts:{n:()=>GuessTurn(order,i+1)},back:Games});
  const play=()=>{show(center(`<p class="lead mut">${esc(g.name)} بيسأل، وإنتو بتجاوبوا بنعم أو لا</p><div class="huge" id="cd" style="font-size:4.5rem"></div><div class="tbar"><i id="tb"></i></div><p class="note">الكلمة: <b style="font-size:1.6rem;color:var(--ink)">${w}</b></p><div class="row">${btn('ok','عرفها!','p','','data-af')}${btn('no','استسلم')}</div>`),{acts:{ok:()=>{addPts(g.id,1);res(true)},no:()=>res(false)},back:Games});countdown(guessTime,()=>res(false))};
- const see=()=>show(center(`<p class="lead mut">${esc(g.name)} لا تطّلع!</p><span class="tag" style="--qc:var(--teal)">${cat}</span><div class="huge">${w}</div><div class="row">${btn('go','حفظناها، شغّل الوقت','p','','data-af')}${btn('swap','ما منعرفها، بدّلها')}</div>`),{acts:{go:play,swap:()=>{let n=w;while(n===w)n=pick(SPY[cat]);w=n;see()}},back:Games});
+ const see=()=>show(center(`<p class="lead mut">${esc(g.name)} لا تطّلع!</p><span class="tag" style="--qc:var(--teal)">${cat}</span><div class="huge">${w}</div><div class="row acts">${btn('go','حفظناها، شغّل الوقت','p','','data-af')}${btn('swap','ما منعرفها، بدّلها')}</div>`),{acts:{go:play,swap:()=>{let n=w;while(n===w)n=pick(SPY[cat]);w=n;see()}},back:Games});
  show(center(`<p class="lead mut">دور</p>${av(g,'xl')}<h2 class="big">${esc(g.name)} بيخمّن</h2><p class="lead">${esc(g.name)} يدير ضهره للشاشة، والباقي يطّلعوا</p><div class="row">${btn('see','فرجينا الكلمة','p','','data-af')}</div>`),{acts:{see},back:Games})}
 
 function Board(){const sc=id=>S.scores[id]||0,ms=M().slice().sort((a,b)=>sc(b.id)-sc(a.id)),mx=Math.max(1,...ms.map(m=>sc(m.id)));let armed=false;
  show(`<div class="scr">${bar()}<h2 class="big">لوحة النقاط</h2><div class="lb">${ms.map((m,i)=>`<div class="lrow"><b class="rk">${i+1}</b><span class="nm">${av(m)}${esc(m.name)}</span><span class="meter"><i style="width:${sc(m.id)/mx*100}%;--c:${m.color}"></i></span><b class="pts">${sc(m.id)}</b></div>`).join('')||'<p class="mut">ما في حدا بالعيلة لسا.</p>'}</div>
- <div class="row">${btn('games','الألعاب','p','','data-af')}${btn('reset','صفّر النقاط')}</div><p class="note">النقاط بتتجمّع من كل الألعاب لحد ما تصفّروها.</p></div>`,
+ <div class="row acts">${btn('games','الألعاب','p','','data-af')}${btn('reset','صفّر النقاط')}</div><p class="note">النقاط بتتجمّع من كل الألعاب لحد ما تصفّروها.</p></div>`,
  {acts:{reset:(v,b)=>{if(!armed){armed=true;b.textContent='متأكدين؟ اضغطوا كمان مرة';return}S.scores={};save();Board()}},back:Home})}
 
 Home();
