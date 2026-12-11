@@ -1,0 +1,13 @@
+{
+  "id": "com.family.qaada",
+  "version": "1.2.0",
+  "vendor": "Family",
+  "type": "web",
+  "main": "index.html",
+  "title": "قعدة العيلة",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#24112d",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true
+}
