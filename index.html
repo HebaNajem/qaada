@@ -215,7 +215,8 @@ let AU=null;
 function tts(t){try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;ss.cancel();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';const v=(ss.getVoices()||[]).filter(x=>/^ar/i.test(x.lang));if(v.length)u.voice=v[0];u.rate=.95;ss.speak(u)}catch(e){}},60)}catch(e){}}
 const AUD='audio/';
 function playSrc(src,t){const a=new Audio(src);AU=a;a.onerror=()=>{if(AU!==a)return;if(!window.fetch||!window.URL)return tts(t);fetch(src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(AU!==a)return;const a2=new Audio(URL.createObjectURL(b));AU=a2;a2.onerror=()=>{if(AU===a2)tts(t)};const p=a2.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{if(AU===a)tts(t)})};const p=a.play();if(p&&p.catch)p.catch(()=>{})}
-function say(k){if(S.noVoice||!k)return;const t=VO[k];if(!t)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc(AUD+k+'.mp3?v=3',t)}catch(e){tts(t)}}
+try{const vs=document.createElement('script');vs.src='voice-ar.js?v=3';document.head.appendChild(vs)}catch(e){}
+function say(k){if(S.noVoice||!k)return;const t=VO[k];if(!t)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=3',t)}catch(e){tts(t)}}
 function hush(){try{if(AU)AU.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
 const SV=t=>`<i hidden data-say="${esc(t)}"></i>`;
@@ -644,7 +645,8 @@ let AU=null;
 function tts(t){try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;ss.cancel();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=(ss.getVoices()||[]).filter(x=>/^en/i.test(x.lang));if(v.length)u.voice=v[0];u.rate=.95;ss.speak(u)}catch(e){}},60)}catch(e){}}
 const AUD='audio/en/';
 function playSrc(src,t){const a=new Audio(src);AU=a;a.onerror=()=>{if(AU!==a)return;if(!window.fetch||!window.URL)return tts(t);fetch(src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(AU!==a)return;const a2=new Audio(URL.createObjectURL(b));AU=a2;a2.onerror=()=>{if(AU===a2)tts(t)};const p=a2.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{if(AU===a)tts(t)})};const p=a.play();if(p&&p.catch)p.catch(()=>{})}
-function say(k){if(S.noVoice||!k)return;const t=VO[k];if(!t)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc(AUD+k+'.mp3?v=3',t)}catch(e){tts(t)}}
+try{const vs=document.createElement('script');vs.src='voice-en.js?v=3';document.head.appendChild(vs)}catch(e){}
+function say(k){if(S.noVoice||!k)return;const t=VO[k];if(!t)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=3',t)}catch(e){tts(t)}}
 function hush(){try{if(AU)AU.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
 const SV=t=>`<i hidden data-say="${esc(t)}"></i>`;
