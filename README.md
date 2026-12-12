@@ -2,6 +2,8 @@
 
 برنامج لقعدة العيلة الأسبوعية، بيشتغل عالتلفزيون بالريموت، وعلى أي متصفح.
 
+**English:** a weekly family night app for the TV remote or any browser. Press **English** on the home screen to switch languages; every game has English word lists and an English narrator.
+
 ## القعدة
 
 - كل واحد بيجاوب على 3 أسئلة:
@@ -30,6 +32,8 @@
 البرنامج بيحسب النقاط ويحفظها على نفس الجهاز اللي بتلعبوا عليه.
 
 ## الملفات
+
+- مجلد `audio` فيه صوت المشرف بالعربي، و`audio/en` بالإنجليزي، ولازم ينرفعوا مع `index.html`.
 
 | الملف | شو هو |
 |---|---|

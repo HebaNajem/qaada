@@ -112,12 +112,14 @@ p{margin:0}
 .emo{white-space:nowrap;font:4.2rem/1.3 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','Twemoji Mozilla',sans-serif;direction:rtl;word-spacing:-.1em}.emo.sm{font-size:3.6rem}
 .att .b{min-width:13.5rem;min-height:5.2rem;font-size:1.5rem}.b.mem{min-width:10.5rem;min-height:3.8rem;font-size:1.35rem}.b.mem .av{width:2.6rem;height:2.6rem;line-height:2.6rem;font-size:1.4rem}.att .b .av{width:3.2rem;height:3.2rem;line-height:3.2rem;font-size:1.7rem}.att small{font-size:1.1rem!important}.att .b.on{background:var(--card);color:var(--ink);border-color:var(--teal);border-width:3px}.att .b.on small{color:var(--teal)}.att .b .lbl{display:flex;flex-direction:column;align-items:flex-start;text-align:right}.att small{font-weight:500;font-size:.9rem}.b.off{background:var(--bg2);color:var(--mut);border-style:dashed}.b.off .av{opacity:.4}.b.off .lbl b{text-decoration:line-through}.b[disabled]{opacity:.4}
 .qs{list-style:none;margin:0;padding:0;font:800 3rem/1.3 "Baloo Bhaijaan 2",Tajawal,sans-serif}.qs li{margin:.2rem 0}.qs.sm{font-size:1.9rem}.qt.sm{font-size:2.4rem}
+[dir=ltr] .av{margin-left:0;margin-right:.6rem}[dir=ltr] .chip{padding:.3rem .3rem .3rem 1rem}[dir=ltr] .chip .av{margin-left:0;margin-right:.5rem}[dir=ltr] .home>.hl{margin-left:0;margin-right:2.4rem}[dir=ltr] .menu small{margin-right:0;margin-left:1rem}[dir=ltr] .menu .b,[dir=ltr] .game{text-align:left}[dir=ltr] .qlist i{margin-left:0;margin-right:.8rem}[dir=ltr] .mrow .b{margin-right:0;margin-left:1rem}[dir=ltr] .addbar .dn{margin-right:0;margin-left:auto}[dir=ltr] .lrow>*{margin-left:0;margin-right:1rem}[dir=ltr] .pts{text-align:right}[dir=ltr] .att .b .lbl{text-align:left}[dir=ltr] .emo{direction:ltr}[dir=ltr] body{text-transform:none}
 @media(max-width:700px){.scr{padding:1.2rem}.home{flex-direction:column}.home>.hl{margin:0 0 1.4rem}.home>.scene{width:100%}.home h1{font-size:2.4rem}.huge{font-size:4.6rem}.xxl{font-size:8rem}.big{font-size:2rem}.qt{font-size:2.1rem}.qs{font-size:1.9rem}.lrow .nm{width:auto;flex:1 1 auto}.meter{display:none}}
 </style>
 <div id="app"><div class="scr"><div class="center"><h1 class="huge">قعدة العيلة</h1></div></div></div>
 
+<script>var LANG='ar';try{var _d=JSON.parse(localStorage.getItem('qaada-v1'));if(_d&&_d.lang==='en')LANG='en'}catch(e){}if(LANG==='en'){document.documentElement.setAttribute('dir','ltr');document.documentElement.setAttribute('lang','en');document.title='Family Night'}</script>
 <script>
-{
+if(LANG!=='en'){
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -278,9 +280,9 @@ function scene(){
  </svg>`}
 
 function Home(){HOME=1;const n=M().length;
- show(`<div class="scr">${bar(btn('vc',S.noVoice?'المشرف: ساكت':'المشرف: بيحكي')+btn('snd',S.mute?'الصوت: مطفي':'الصوت: شغّال')+btn('fs','ملء الشاشة'),0)}<div class="home"><div class="hl"><h1>قعدة العيلة الأسبوعية</h1><p class="mut lead">${n?`${M().filter(m=>!m.g).length} من العيلة${M().some(m=>m.g)?(M().filter(m=>m.g).length>1?` و${M().filter(m=>m.g).length} ضيوف`:' وضيف'):''} جاهزين. كل واحد بيحكي، وبعدين منلعب.`:'ضيفوا أفراد العيلة لتبلّشوا أول قعدة.'}</p>
+ show(`<div class="scr">${bar(btn('lang','English')+btn('vc',S.noVoice?'المشرف: ساكت':'المشرف: بيحكي')+btn('snd',S.mute?'الصوت: مطفي':'الصوت: شغّال')+btn('fs','ملء الشاشة'),0)}<div class="home"><div class="hl"><h1>قعدة العيلة الأسبوعية</h1><p class="mut lead">${n?`${M().filter(m=>!m.g).length} من العيلة${M().some(m=>m.g)?(M().filter(m=>m.g).length>1?` و${M().filter(m=>m.g).length} ضيوف`:' وضيف'):''} جاهزين. كل واحد بيحكي، وبعدين منلعب.`:'ضيفوا أفراد العيلة لتبلّشوا أول قعدة.'}</p>
  <div class="menu">${btn('start','بلّشوا القعدة<small>3 أسئلة لكل واحد</small>','p','',n?'data-af':'')}${btn('games','الألعاب<small>البرنامج هو الحكم</small>')}${btn('fam','العيلة<small>إضافة وترتيب</small>','','',n?'':'data-af')}${btn('board','النقاط<small>مين متصدّر</small>')}</div></div>
- <div class="scene">${scene()}</div></div></div>`,{acts:{vc:(v,b)=>{S.noVoice=!S.noVoice;save();if(S.noVoice){hush();b.textContent='المشرف: ساكت';return}b.textContent='المشرف: بيحكي';say('hello')},snd:(v,b)=>{S.mute=!S.mute;save();b.textContent=S.mute?'الصوت: مطفي':'الصوت: شغّال';tick(1400)},start:()=>{if(!M().length)return need(1);Attend(SessStart,1,Home)},fs:()=>{try{const d=document.documentElement,r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}}})}
+ <div class="scene">${scene()}</div></div></div>`,{acts:{lang:()=>{S.lang='en';save();try{location.reload()}catch(e){}},vc:(v,b)=>{S.noVoice=!S.noVoice;save();if(S.noVoice){hush();b.textContent='المشرف: ساكت';return}b.textContent='المشرف: بيحكي';say('hello')},snd:(v,b)=>{S.mute=!S.mute;save();b.textContent=S.mute?'الصوت: مطفي':'الصوت: شغّال';tick(1400)},start:()=>{if(!M().length)return need(1);Attend(SessStart,1,Home)},fs:()=>{try{const d=document.documentElement,r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}}})}
 
 function Family(){const fam=S.members.filter(m=>!m.g),gs=S.members.filter(m=>m.g),ix=m=>S.members.indexOf(m);
  show(`<div class="scr fixh">${bar()}<h2 class="big">أفراد العيلة والضيوف</h2><form class="row addbar" data-a="add"><input class="in f" id="nm" maxlength="20" placeholder="اكتب الاسم" autocomplete="off" data-af>${btn('add','إضافة للعيلة','p')}${btn('guest','إضافة كضيف')}${S.members.length?btn('home','خلصنا','p dn'):''}</form><div class="mscroll">
@@ -540,6 +542,433 @@ function Board(){const sc=id=>S.scores[id]||0,ms=M().slice().sort((a,b)=>sc(b.id
  show(`<div class="scr">${bar()}<h2 class="big">لوحة النقاط</h2><div class="lb">${ms.map((m,i)=>`<div class="lrow"><b class="rk">${i+1}</b><span class="nm">${av(m)}${esc(m.name)}</span><span class="meter"><i style="width:${sc(m.id)/mx*100}%;--c:${m.color}"></i></span><b class="pts">${sc(m.id)}</b></div>`).join('')||'<p class="mut">ما في حدا بالعيلة لسا.</p>'}</div>
  <div class="row acts">${btn('games','الألعاب','p','','data-af')}${btn('reset','صفّر النقاط')}</div><p class="note">النقاط بتتجمّع من كل الألعاب لحد ما تصفّروها.</p></div>`,
  {acts:{reset:(v,b)=>{if(!armed){armed=true;b.textContent='متأكدين؟ اضغطوا كمان مرة';return}S.scores={};save();Board()}},back:Home})}
+
+Home();
+}
+</script>
+<script>
+if(LANG==='en'){
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#ffc247','#ff7a8a','#4fd1c5','#8fb8ff','#c59bff','#ffa26b','#9be07a','#ff9ed2','#f5e06b','#7fe0ff'];
+const QS=[
+ {l:'Your week',c:'#ffc247',t:['What made you happiest this week?','What upset you the most?','And what are you grateful for?']},
+ {l:'My story',c:'#ff7a8a',t:['Tell us a story that happened to you']},
+ {l:'Something new',c:'#4fd1c5',t:['What new thing did you learn that you want to share?']}];
+const L_=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+const SPY={
+ 'Places':L_('School,Hospital,Airport,Beach,Market,Restaurant,Mosque,Park,Stadium,Library,Bakery,Pharmacy,Cinema,Bus station,Farm,Barbershop,Hotel,Mountain,Garage,Wedding hall,Swimming pool,Zoo,Supermarket,Bank,University,Kitchen,Bathroom,Bedroom,Rooftop,Elevator,Airplane,Ship,Train,Desert,Forest,Campsite,Church,Museum,Prison,Police station,Gas station,Shopping mall,Amusement park,Dentist,Gym,Kindergarten,Post office,Castle,Fruit market,Space station,Submarine,Cave,Island,Laboratory,Circus'),
+ 'Food':L_('Falafel,Shawarma,Pizza,Burger,Hot dog,Sushi,Pancakes,Waffles,Spaghetti,Lasagna,Fried chicken,French fries,Ice cream,Chocolate cake,Donut,Croissant,Popcorn,Hummus,Kebab,Tacos,Burrito,Nachos,Salad,Soup,Sandwich,Omelette,Cereal,Cheesecake,Brownies,Cookies,Muffin,Apple pie,Mac and cheese,Grilled cheese,Steak,Meatballs,Fish and chips,Dumplings,Noodles,Fried rice,Curry,Kunafa,Baklava,Yogurt,Smoothie,Milkshake,Bagel,Toast,Peanut butter,Watermelon,Strawberries,Banana split,Cotton candy,Lollipop,Roast turkey'),
+ 'Animals':L_('Cat,Dog,Camel,Elephant,Giraffe,Lion,Horse,Duck,Chicken,Rabbit,Turtle,Monkey,Bear,Tiger,Sheep,Cow,Bee,Dolphin,Owl,Fox,Crocodile,Donkey,Parrot,Fish,Cheetah,Wolf,Deer,Kangaroo,Panda,Koala,Whale,Shark,Octopus,Crab,Butterfly,Ant,Spider,Frog,Snake,Chameleon,Peacock,Eagle,Falcon,Pigeon,Crow,Penguin,Seal,Polar bear,Rhino,Hippo,Zebra,Squirrel,Hedgehog,Bat,Mouse'),
+ 'Jobs':L_('Doctor,Engineer,Teacher,Chef,Pilot,Police officer,Carpenter,Barber,Nurse,Farmer,Painter,Taxi driver,Tailor,Pharmacist,Firefighter,News anchor,Football player,Electrician,Grocer,Dentist,Baker,Photographer,Mechanic,Lawyer,Judge,Journalist,Scientist,Programmer,Actor,Singer,Astronaut,Sailor,Fisherman,Soldier,Mail carrier,Flight attendant,Vet,Architect,Coach,Security guard,Waiter,Cashier,Accountant,Translator,Plumber,Blacksmith,Builder,Cleaner,Surgeon,Fashion designer,Pastry chef,Magician,Clown,Diver,Librarian'),
+ 'Around the house':L_('Fridge,Washing machine,TV,Sofa,Pillow,Broom,Oven,Mirror,Wall clock,Rug,Cooking pot,Teapot,Iron,Curtain,Fan,Light bulb,Key,Wardrobe,Plate,Umbrella,Remote control,Toothbrush,Bed,Heater,Microwave,Blender,Table,Chair,Blanket,Bed sheet,Towel,Soap,Shampoo,Comb,Hair dryer,Phone,Laptop,Printer,Chandelier,Vase,Tray,Glass,Cup,Spoon,Fork,Knife,Frying pan,Lighter,Laundry basket,Coat hanger,Trash can,Mop,Bucket,Air conditioner,Doormat'),
+ 'Countries':L_('Syria,Lebanon,Jordan,Palestine,Iraq,Egypt,Saudi Arabia,UAE,Kuwait,Qatar,Bahrain,Oman,Yemen,Morocco,Algeria,Tunisia,Libya,Sudan,Turkey,Iran,Japan,China,India,South Korea,Russia,France,Italy,Spain,Germany,UK,Netherlands,Sweden,Greece,Switzerland,USA,Canada,Mexico,Brazil,Argentina,Australia,Malaysia,Indonesia,Pakistan,Afghanistan,Nigeria,Kenya,South Africa,Portugal,Belgium,Norway,Thailand,Philippines,Iceland,New Zealand,Ireland')};
+const ACT={
+ 'Easy':L_('Swimming,Cooking,Sleeping,Driving a car,Brushing teeth,Fishing,Playing guitar,Football,Taking a photo,Painting,Shaving,Lion,Elephant,Frog,Airplane,Train,Umbrella,Phone call,Vacuum cleaner,Kneading dough,Washing dishes,Dancing,Boxing,Blowing up a balloon,Snowman,Monkey,Dentist,Car wash,Horse riding,Basketball,Bee,Chicken,Climbing,Eating ice cream,Selfie,Sneezing,Traffic police,Magician,Robot,Reading a newspaper,Tree,Piano,Diving,Bicycle,Firefighter,Bride,Ant,Penguin,Sewing,Opening a present'),
+ 'Medium':L_('Changing a tire,Frying an egg,Flying a kite,Playing chess,Pitching a tent,Decorating a tree,Hanging laundry,Ironing clothes,Putting on makeup,Tying a tie,Shoes too tight,Reading a map,Driving a bus,Roller coaster,Ping pong,Bowling,Golf,Karate,Yoga,Weightlifting,Jumping rope,Circus clown,Pirate,Wrestler,Ship captain,News anchor,Orchestra conductor,Sculptor,Surgeon,Astronaut,Goalkeeper,Referee,Waiter,Mail carrier,Peeling onions,Opening a stuck jar,Making pizza,Barbecue,Milking a cow,Picking olives,Planting a tree,Pouring tea,Ice skating,Riding a camel,Catching butterflies,Cleaning windows,Changing a diaper,Filling up gas,Riding an elevator,Walking a dog'),
+ 'Hard':L_('Earthquake,Rainbow,Volcano,Tornado,Echo,Solar eclipse,Alarm clock,Heat wave,Power cut,Traffic jam,Lost at the mall,Nightmare,School bell,First day of school,Hard exam,Exam results,Surprise guests,Surprise party,Phone battery died,Wi-Fi went down,Cracked screen,Stuck door,Forgot the keys,Missed the flight,Winning the lottery,Marathon,Penalty kick,Horror movie,Group photo,Gold medal,Sewing a button,Migrating birds,First time seeing snow,Coffee too hot,Very spicy food,Washed the car then it rained,Street vendor,Long queue,The tortoise and the hare,ATM,Cable car,Sandstorm,Magnet,Shadow,Broken mirror,Fish out of water,Chased by a bee,Balloon flew away,Sleepwalking,Brain freeze')};
+const TABOO=[
+ ['Phone',['call','mobile','ring','screen']],['School',['teacher','students','class','study']],['Beach',['sand','sea','swim','waves']],['Sun',['hot','day','light','summer']],
+ ['Kitchen',['cook','food','oven','pot']],['Wedding',['bride','groom','dress','party']],['Ramadan',['fasting','iftar','month','suhoor']],['Eid',['gift','new clothes','cookies','celebrate']],
+ ['Airplane',['fly','airport','pilot','sky']],['Car',['drive','wheels','gas','road']],['Hospital',['doctor','sick','medicine','nurse']],['Football',['goal','player','field','World Cup']],
+ ['Coffee',['cup','beans','morning','caffeine']],['Tea',['teapot','cup','sugar','mint']],['Rain',['water','cloud','umbrella','wet']],['Snow',['white','cold','winter','snowman']],
+ ['Library',['books','read','shelves','quiet']],['Market',['buy','sell','shops','money']],['Television',['screen','remote','channel','watch']],['Clock',['time','minutes','hands','watch']],
+ ['Birthday',['cake','candles','presents','age']],['Mosque',['prayer','imam','minaret','Friday']],['Tailor',['clothes','needle','fabric','thread']],['Dentist',['teeth','tooth','chair','pain']],
+ ['Police',['thief','law','jail','uniform']],['Elephant',['big','trunk','grey','tusks']],['Giraffe',['neck','tall','Africa','spots']],['Cat',['meow','pet','mouse','kitten']],
+ ['Bee',['honey','sting','flower','hive']],['Watermelon',['red','summer','seeds','green']],['Pizza',['cheese','slice','Italy','oven']],['Ice cream',['cold','sweet','cone','summer']],
+ ['Pillow',['sleep','bed','head','soft']],['Fridge',['cold','food','kitchen','freezer']],['Washing machine',['laundry','clothes','soap','spin']],['Exam',['test','grade','study','pass']],
+ ['Holiday',['vacation','rest','school','travel']],['Barber',['hair','scissors','beard','cut']],['Piano',['keys','black and white','music','play']],['Camera',['photo','picture','flash','lens']],
+ ['Glasses',['eyes','see','lens','sun']],['Toothbrush',['teeth','toothpaste','clean','morning']],['Mirror',['reflection','face','look','glass']],['Key',['door','lock','open','pocket']],
+ ['Candle',['fire','light','wax','birthday']],['Moon',['night','full','crescent','stars']],['Mountain',['high','climb','top','rock']],['Desert',['sand','camel','hot','dry']],
+ ['River',['water','flow','bridge','fish']],['Book',['read','pages','author','library']],['Pen',['write','paper','ink','pencil']],['Backpack',['school','bag','carry','back']],
+ ['Grandma',['grandmother','old','stories','family']],['Balloon',['blow','air','party','pop']],['Umbrella',['rain','open','wet','sun']],['Bicycle',['bike','pedals','two wheels','ride']],
+ ['Traffic light',['red','green','stop','cars']],['Firefighter',['fire','water','truck','hose']],['Money',['cash','bank','rich','pay']],['Dates',['palm','sweet','Ramadan','brown']],
+ ['Olives',['oil','tree','green','black']],['Bread',['bakery','dough','loaf','flour']],['Shower',['water','soap','bathroom','wash']],['Lion',['king','jungle','roar','mane']],
+ ['Train',['track','station','carriages','travel']],['Garden',['flowers','grass','trees','plants']],['Restaurant',['food','waiter','menu','bill']],['Sleep',['bed','night','tired','dream']],
+ ['Passport',['travel','airport','photo','country']],['Rainbow',['colors','rain','sky','arc']],['Spider',['web','legs','insect','scary']],['Chocolate',['sweet','brown','candy','cocoa']]];
+const PROV=[
+ ['Actions speak','louder than words'],['The early bird','catches the worm'],["Don't count your chickens",'before they hatch'],['A picture is worth','a thousand words'],
+ ['Better late','than never'],['Practice','makes perfect'],['When in Rome,','do as the Romans do'],['Birds of a feather','flock together'],["Don't judge a book",'by its cover'],
+ ['Every cloud','has a silver lining'],['Honesty','is the best policy'],["Rome wasn't built",'in a day'],['Two heads','are better than one'],["Where there's smoke,","there's fire"],
+ ['An apple a day','keeps the doctor away'],['The grass is always greener','on the other side'],['Too many cooks','spoil the broth'],['A friend in need','is a friend indeed'],
+ ['Curiosity','killed the cat'],['Laughter is','the best medicine'],["You can't have your cake",'and eat it too'],["Don't put all your eggs",'in one basket'],['Look before','you leap'],
+ ['Slow and steady','wins the race'],['Time','is money'],['Knowledge','is power'],['No pain,','no gain'],['Easy come,','easy go'],['Haste','makes waste'],['Out of sight,','out of mind'],
+ ['All that glitters','is not gold'],['Beauty is in the eye','of the beholder'],['Great minds','think alike'],['It takes two','to tango'],['Kill two birds','with one stone'],
+ ['Let sleeping dogs','lie'],["Money doesn't",'grow on trees'],['Necessity is the mother','of invention'],['Once bitten,','twice shy'],['The pen is mightier','than the sword'],
+ ["There's no place",'like home'],['Silence','is golden'],['Strike while','the iron is hot'],['Variety is','the spice of life'],['You can lead a horse to water,',"but you can't make it drink"],
+ ['A penny saved','is a penny earned'],['Absence makes the heart','grow fonder'],['An ounce of prevention','is worth a pound of cure'],['Blood is','thicker than water'],
+ ["Don't bite the hand",'that feeds you'],['Every dog','has its day'],['Home is where','the heart is'],["If it ain't broke,","don't fix it"],['Many hands','make light work'],
+ ['Old habits','die hard'],["The apple doesn't fall",'far from the tree'],['The squeaky wheel','gets the grease'],['Two wrongs',"don't make a right"],['When it rains,','it pours'],
+ ['You reap','what you sow'],['Patience','is a virtue'],['Opposites','attract']];
+const DRAW={
+ 'Easy':L_('Sun,House,Tree,Fish,Cat,Car,Flower,Apple,Moon,Star,Ball,Clock,Glasses,Umbrella,Cup,Chair,Airplane,Heart,Boat,Butterfly,Watermelon,Banana,Elephant,Giraffe,Snail,Spider,Cloud,Rain,Mountain,Rainbow,Cake,Balloon,Key,Crown,Candle,Ladder,Door,Fan,TV,Bee'),
+ 'Hard':L_("Eiffel Tower,Pyramids,Astronaut,Volcano,Lighthouse,Train,Bicycle,Robot,Dinosaur,Castle,Penguin,Octopus,Kangaroo,Peacock,Scarecrow,Snowman,Tent,Hourglass,Compass,Telescope,Microphone,Guitar,Camera,Witch's broom,Mermaid,Dragon,Treehouse,Carousel,Rocket,Magic lamp,Alarm clock,Windmill,Waterfall,Bridge,Submarine,Rocking chair,Pirate ship,Bird's nest,Mushroom,Campfire")};
+const SHOWS={
+ 'Cartoons':L_('Tom and Jerry,SpongeBob SquarePants,Peppa Pig,Paw Patrol,Scooby-Doo,Mickey Mouse,The Smurfs,Popeye,Pokémon,Detective Conan,Dragon Ball,One Piece,Ben 10,Spider-Man,Batman,Superman,Masha and the Bear,Bluey,Dora the Explorer,The Simpsons,Looney Tunes,The Pink Panther,Ninja Turtles,Phineas and Ferb,Thomas the Tank Engine,Winnie the Pooh,Heidi,Captain Tsubasa,Sailor Moon,Avatar: The Last Airbender,Garfield,Shaun the Sheep,Mr. Bean,Paddington,The Powerpuff Girls,Adventure Time'),
+ 'Disney movies':L_('The Lion King,Aladdin,Sleeping Beauty,Cinderella,Snow White,Beauty and the Beast,The Little Mermaid,Frozen,Moana,Toy Story,Finding Nemo,Monsters Inc.,Coco,Tangled,Mulan,Pocahontas,Dumbo,Bambi,Pinocchio,Zootopia,Up,Ratatouille,Cars,Encanto,Inside Out,Tarzan,Hercules,Lilo & Stitch,101 Dalmatians,Peter Pan,Alice in Wonderland,Brave,WALL-E,The Incredibles,The Jungle Book')};
+const EMO=[
+ ['🐦 ⏰ ➡ 🐛','The early bird catches the worm'],['🍎 1⃣ 📅 = 🚫 💉','An apple a day keeps the doctor away'],['⏰ = 💰','Time is money'],['📚 = 💪','Knowledge is power'],
+ ['🐢 ➡ 🏆','Slow and steady wins the race'],['👀 ➡ 🐸','Look before you leap'],['🐦 🐦 🐦 ➡ 🐦','Birds of a feather flock together'],['🚫 👀 📕','Don\'t judge a book by its cover'],
+ ['☁ = 🥈','Every cloud has a silver lining'],['🏛 🚫 1⃣ 📅',"Rome wasn't built in a day"],['🙂 🙂 > 🙂','Two heads are better than one'],['💨 = 🔥',"Where there's smoke, there's fire"],
+ ['🌱 🏡 ➡ 🌿 🏡 ✨','The grass is always greener on the other side'],['🍳 🍳 🍳 ➡ 🍲 👎','Too many cooks spoil the broth'],['🐱 ❓ ➡ ⚰','Curiosity killed the cat'],
+ ['😂 = 💊','Laughter is the best medicine'],['🎂 + 🍴 = 🚫',"You can't have your cake and eat it too"],['🥚 🥚 🥚 🚫 1⃣ 🛒',"Don't put all your eggs in one basket"],
+ ['🚫 😣 = 🚫 🏆','No pain, no gain'],['🙈 ➡ 💭 ❌','Out of sight, out of mind'],['✨ 🚫 = 🥇','All that glitters is not gold'],['💃 🕺 = 2⃣','It takes two to tango'],
+ ['1⃣ 💎 ➡ 🐦 🐦','Kill two birds with one stone'],['💤 🐕 = 🤫','Let sleeping dogs lie'],['💰 🚫 🌳',"Money doesn't grow on trees"],['✒ > ⚔','The pen is mightier than the sword'],
+ ['🏠 = ❤','Home is where the heart is'],['🤐 = 🥇','Silence is golden'],['🐴 ➡ 💧 ❓',"You can lead a horse to water, but you can't make it drink"],
+ ['🍎 ⬇ 🌳',"The apple doesn't fall far from the tree"],['🌧 = 🌊','When it rains, it pours'],['🌱 ➡ 🌾','You reap what you sow'],['👐 👐 👐 = 💪','Many hands make light work'],
+ ['➕ ❤ ➖','Opposites attract'],['✅ 🔧 🚫',"If it ain't broke, don't fix it"],['🐕 📅','Every dog has its day'],['🚫 😬 ✋ 🍞',"Don't bite the hand that feeds you"]];
+const LET='A B C D E F G H I J K L M N O P R S T U W Y'.split(' ');
+const LET_AR='ا ب ت ج ح خ د ر ز س ش ص ط ع ف ق ك ل م ن ه و ي'.split(' ');
+const CATSL={'English':['Name','Animal','Plant','Thing','Country'],'Türkçe':['İsim','Hayvan','Bitki','Eşya','Ülke'],'عربي':['اسم','حيوان','نبات','جماد','بلاد']};
+const CHAIN_CATS=['Any word','Names','Animals','Countries','Food','Things'];
+const LETS={'English':LET,'Türkçe':'A B C Ç D E F G H I İ K L M N O Ö P R S Ş T U Ü V Y Z'.split(' '),'عربي':LET_AR};
+const CATS=['Name','Animal','Plant','Thing','Country'];
+const WHO=["Who's most likely to forget their stuff?","Who laughs at jokes that aren't funny?",'Who wakes up last on the weekend?','Who has the biggest sweet tooth?',"Who's most likely to become famous?",'Who spends the most time on the phone?',"Who's the best cook among us?",'Who gets angry the fastest?','Who helps the most around the house?',"Who's always late?","Who's the best at games?",'Who loves traveling the most?','Who sings in the shower?','Who always loses the remote?',"Who's the most patient?",'Who falls asleep first at a party?','Who loves animals the most?','Who gives the best advice?',"Who's the tidiest?","Who's scared of horror movies?",'Who loves telling stories?','Who can eat the most?','Who loves shopping the most?','Who takes the longest in the bathroom?','Who makes us laugh the most?'];
+let S={members:[],scores:{}};
+try{const d=JSON.parse(localStorage.getItem('qaada-v1'));if(d&&Array.isArray(d.members)){S=d;S.scores=S.scores||{}}}catch(e){}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+{const old=S.members.filter(m=>m.g&&m.day!==today());if(old.length){old.forEach(m=>delete S.scores[m.id]);S.members=S.members.filter(m=>!(m.g&&m.day!==today()));try{localStorage.setItem('qaada-v1',JSON.stringify(S))}catch(e){}}}
+const save=()=>{try{localStorage.setItem('qaada-v1',JSON.stringify(S))}catch(e){}};
+const M=()=>S.members;
+let absent={};const P=()=>S.members.filter(m=>!absent[m.id]);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const av=(m,cls='')=>`<span class="av ${cls}${m.g?' gst':''}" style="--c:${m.color}">${esc(m.name.trim().charAt(0).toUpperCase())}</span>`;
+const addPts=(id,n)=>{S.scores[id]=(S.scores[id]||0)+n;save()};
+const p2=n=>(n<10?'0':'')+n,fmt=s=>p2(Math.floor(s/60))+':'+p2(s%60);
+const VO={"hello": "Welcome to Family Night. I'll be your host for the games.", "q0": "What made you happiest this week? What upset you the most? And what are you grateful for?", "q1": "Tell us a story that happened to you.", "q2": "What new thing did you learn that you want to share?", "sp": "Go ahead, it's your turn. Tell us.", "s_talk": "All roles are dealt. Everyone open your eyes, and start asking each other about the word.", "s_vote": "Time to vote. Who's the spy?", "s_caught": "Caught! But they get one last chance to guess the word.", "s_wrong": "Wrong! That's not the spy. The spy wins.", "s_famwin": "The family wins!", "s_spywin": "The spy guessed the word and wins.", "j_go": "Go, start writing!", "w_turn": "New turn. Only the person named on the screen looks. Everyone else, close your eyes.", "w_play": "Open your eyes. Start guessing!", "w_bravo": "Bravo!", "timeout": "Time's up!", "c3": "Three", "c2": "Two", "c1": "One", "point": "Point!", "pass": "Pass the remote to the person named on the screen. Everyone else, close your eyes.", "m_intro": "Welcome to Mafia. I'm your narrator. Everyone will get a secret role. At night, only the players I call open their eyes, and everyone else keeps them closed. Press deal the roles to begin.", "m_night": "Night falls. Everyone close your eyes. Only the mafia open their eyes and take the remote.", "m_maf_pick": "Mafia, who do you want to eliminate?", "m_maf_close": "Mafia, close your eyes, and put the remote back in the middle.", "m_doc": "Doctor, open your eyes and take the remote.", "m_doc_pick": "Doctor, who do you want to protect tonight?", "m_doc_close": "Doctor, close your eyes, and put the remote back.", "m_det": "Detective, open your eyes and take the remote.", "m_det_pick": "Detective, who do you want to check?", "m_det_close": "Detective, close your eyes, and put the remote back.", "m_dead": "Good morning, everyone open your eyes. Sadly, the mafia eliminated someone last night. Look at the screen.", "m_saved": "Good morning, everyone open your eyes. The mafia tried, but the doctor saved the victim. Nobody was eliminated tonight.", "m_day": "Time to discuss. Who do you think is mafia? Defend yourselves.", "m_vote": "Time to vote. Who do you vote out?", "m_out": "A player is out. Look at the screen to see their role.", "m_win_maf": "The mafia wins!", "m_win_cit": "The citizens win!", "t_turn": "New team's turn. One of you explains.", "t_close_sun": "Team Sun, close your eyes.", "t_close_moon": "Team Moon, close your eyes.", "t_open_sun": "Team Sun, open your eyes and guess!", "t_open_moon": "Team Moon, open your eyes and guess!", "ch_first": "Let's start. Say a word that begins with the letter on the screen.", "ch_turn": "Your turn.", "ch_out": "You're out!", "ch_win": "We have a champion! Congratulations!", "g_turn": "New turn. The person named on the screen, turn your back to the screen.", "g_play": "You can turn around now. Ask yes or no questions."};
+let AU=null;
+function tts(t){try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;ss.cancel();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=(ss.getVoices()||[]).filter(x=>/^en/i.test(x.lang));if(v.length)u.voice=v[0];u.rate=.95;ss.speak(u)}catch(e){}},60)}catch(e){}}
+function say(k){if(S.noVoice||!k)return;const t=VO[k];if(!t)return tts(k);try{if(AU){AU.pause();AU.onerror=null}AU=new Audio('audio/en/'+k+'.mp3');AU.onerror=()=>tts(t);const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){tts(t)}}
+function hush(){try{if(AU)AU.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
+const SV=t=>`<i hidden data-say="${esc(t)}"></i>`;
+let T=null,TO=null,acts={},backFn=null,ac=null,hist=[],cur=null,HOME=0;
+function tick(f){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=f||900;g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.08);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.09)}catch(e){}}
+
+function show(html,o={}){const root=HOME;HOME=0;const prev=cur;clearInterval(T);clearTimeout(TO);T=TO=null;app.innerHTML=html;if(o.back===Games&&!app.querySelector('.bar [data-a="games"]')){const r=app.querySelector('.bar .row');if(r)r.insertAdjacentHTML('afterbegin',btn('games','Games list','gl'))}acts=Object.assign({home:Home,board:Board,games:Games,fam:Family},o.acts||{});backFn=o.back||null;const h=app.querySelector('h1,h2'),key=h?h.textContent:'';if(root)hist=[];else if(prev&&!prev.tmp&&prev.key!==key){hist.push(prev);if(hist.length>60)hist.shift()}{const sv=app.querySelector('[data-say]');if(sv)say(sv.getAttribute('data-say'))}cur={html:app.innerHTML,acts:acts,key:key,root:root,undo:o.undo,tmp:!!app.querySelector('#cd,#sp,#lt,#c3')};window.scrollTo(0,0);const f=app.querySelector('[data-af]')||app.querySelector('.f');if(f)f.focus({preventScroll:true})}
+function goBack(){hush();if(cur&&cur.root)return Exit();if(backFn&&backFn!==goBack)return backFn();Home()}
+function Exit(){show(center(`<h2 class="big">Do you want to exit the app?</h2><p class="lead mut" id="xn">Names and scores stay saved.</p><div class="row acts">${btn('no','No, stay','p','','data-af')}${btn('yes','Yes, exit')}</div>`),{acts:{no:Home,yes:()=>{try{window.close()}catch(e){}TO=setTimeout(()=>{const n=$('#xn');if(n)n.textContent='If it didn’t close, close the page in the browser.'},500)}}})}
+const btn=(a,label,cls='',v='',extra='')=>`<button type="button" class="b f ${cls}" data-a="${a}"${v!==''?` data-v="${esc(v)}"`:''} ${extra}>${label}</button>`;
+const bar=(x='',h=1)=>`<div class="bar"><div class="brand">Family Night</div><div class="row">${x}${h?btn('home','Home'):''}</div></div>`;
+const center=(inner,x)=>`<div class="scr">${bar(x)}<div class="center">${inner}</div></div>`;
+const refocus=(a,v)=>{const e=[...app.querySelectorAll(`[data-a="${a}"]`)].find(e=>e.dataset.v==v);if(e)e.focus()};
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='FORM')return;tick(1400);const fn=acts[b.dataset.a];if(fn)fn(b.dataset.v,b)});
+app.addEventListener('submit',e=>{e.preventDefault();const fn=acts[e.target.dataset.a];if(fn)fn(e.target)});
+
+function nav(d){
+ const els=[...app.querySelectorAll('.f')].filter(e=>!e.disabled&&e.offsetParent!==null);
+ if(!els.length)return;
+ const cur=document.activeElement;
+ if(!els.includes(cur)){els[0].focus();return}
+ const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let best=null,bs=1e9;
+ for(const el of els){if(el===cur)continue;const q=el.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy;let p,s;
+  if(d==='r'){if(q.left<r.left+r.width*.5||dx<=4)continue;p=dx;s=Math.abs(dy)*3}
+  else if(d==='l'){if(q.right>r.right-r.width*.5||dx>=-4)continue;p=-dx;s=Math.abs(dy)*3}
+  else if(d==='u'){if(q.bottom>r.bottom-r.height*.6||dy>=-4)continue;p=-dy*3;s=Math.abs(dx)}
+  else{if(q.top<r.top+r.height*.6||dy<=4)continue;p=dy*3;s=Math.abs(dx)}
+  if(p+s<bs){bs=p+s;best=el}}
+ if(best){tick(700);best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest'})}
+}
+document.addEventListener('keydown',e=>{
+ const k=e.keyCode,a=document.activeElement,inp=a&&a.tagName==='INPUT';
+ const d={37:'l',38:'u',39:'r',40:'d'}[k];
+ if(inp&&k===13){e.preventDefault();const b=app.querySelector('button[data-a="add"]');if(b)b.focus();return}
+ if(d){if(inp&&(d==='l'||d==='r')){const v=a.value,s0=a.selectionStart,s1=a.selectionEnd;if(!(v===''||(d==='l'&&s0===v.length&&s1===v.length)||(d==='r'&&s0===0&&s1===0)))return}e.preventDefault();nav(d);return}
+ if(inp&&(k===461||k===27)){e.preventDefault();const b=app.querySelector('button[data-a="add"]');if(b)b.focus();return}
+ if(k===461||k===27||(k===8&&!inp)){e.preventDefault();tick(500);goBack()}
+});
+
+function beep(){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[0,.28,.56].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=880;g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.22);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.24)})}catch(e){}}
+function countdown(sec,onEnd){let left=sec;const upd=()=>{const c=$('#cd');if(c)c.textContent=fmt(left);const t=$('#tb');if(t)t.style.width=(left/sec*100)+'%'};upd();T=setInterval(()=>{left--;upd();if(left<=0){clearInterval(T);T=null;beep();if(onEnd)onEnd()}},1000)}
+
+function scene(){
+ const ms=M(),list=ms.length?ms:[null,null,null],k=list.length,s=k>6?6/k:1;
+ const figs=list.map((m,i)=>{const a=Math.PI+(i+.5)/k*Math.PI,x=300+245*Math.cos(a),y=262+92*Math.sin(a);
+  if(!m)return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-36 70Q-36 24 0 24Q36 24 36 70Z" fill="none" stroke="#dcc6e3" stroke-width="3" stroke-dasharray="7 6" opacity=".6"/><circle cy="-6" r="26" fill="none" stroke="#dcc6e3" stroke-width="3" stroke-dasharray="7 6" opacity=".6"/><text y="4" text-anchor="middle" font-size="30" fill="#dcc6e3" opacity=".7">+</text></g>`;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><path d="M-38 74Q-38 22 0 22Q38 22 38 74Z" fill="${m.color}"/><path d="M-38 74Q-38 22 0 22Q-14 34 -18 74Z" fill="#000" opacity=".15"/><circle cy="-8" r="27" fill="${m.color}"/><circle cx="-9" cy="-17" r="8" fill="#fff" opacity=".25"/><text y="3" text-anchor="middle" font-size="28" font-weight="800" fill="#2a1433" font-family="Baloo Bhaijaan 2,Tajawal,sans-serif">${esc(m.name.trim().charAt(0).toUpperCase())}</text></g>`}).join('');
+ const cs=ms.length>6?1.15:1.4;
+ const cup=(x,y)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${cs.toFixed(2)})"><ellipse cy="1.5" rx="10" ry="2.8" fill="#000" opacity=".28"/><path d="M-9.5 -13L9.5 -13Q9 -3 6 0L-6 0Q-9 -3 -9.5 -13Z" fill="#fbf4e6"/><path d="M-9 -9L9 -9M-7.5 -4L7.5 -4" stroke="#b5652c" stroke-width="1.4"/><path d="M-6 -6.5l2 -1.6 2 1.6 2 -1.6 2 1.6 2 -1.6 2 1.6" stroke="#2f6f8f" stroke-width=".9" fill="none" transform="translate(-1 0)"/><path d="M-9.5 -13L-6 0L-3 0L-6 -13Z" fill="#000" opacity=".07"/><ellipse cy="-13" rx="9.5" ry="2.7" fill="#f4ead8"/><ellipse cy="-13" rx="8" ry="2" fill="#d98b2b"/></g>`;
+ const ck=ms.length||2,glasses=Array.from({length:ck},(_,i)=>{const a=Math.PI+(i+.5)/ck*Math.PI;return cup(300+205*Math.cos(a),300+50*Math.sin(a)+2)}).join('');
+ const dts=[[-22,-16,-20],[-8,-19,15],[7,-17,-10],[21,-15,25],[-15,-22,30],[0,-24,-5],[14,-22,10],[-26,-12,40],[27,-11,-35],[-6,-28,20],[8,-29,-25]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="8.5" ry="5" fill="#5a200c"/><ellipse cx="-2" cy="-1.6" rx="4.5" ry="1.6" fill="#a24f26" opacity=".85"/><path d="M-5 1q5 2 10 0" stroke="#3a1207" stroke-width=".8" fill="none"/></g>`).join('');
+ const bowl=`<g transform="translate(262 308)"><ellipse cy="9" rx="36" ry="7" fill="#000" opacity=".22"/><path d="M-34 -12Q-31 8 0 10Q31 8 34 -12Z" fill="#fbf4e6"/><path d="M-32 -6Q0 4 32 -6" stroke="#2f6f8f" stroke-width="2" fill="none"/><path d="M-29 1Q0 9 29 1" stroke="#b5652c" stroke-width="1.6" fill="none"/><path d="M-34 -12Q-31 8 0 10L0 -12Z" fill="#000" opacity=".06"/><ellipse cy="-12" rx="34" ry="8" fill="#e9dcc3"/>${dts}</g>`;
+ const dallah=`<g transform="translate(338 312) scale(-.95 .95)"><ellipse cy="3" rx="32" ry="8" fill="#000" opacity=".25"/><ellipse cy="1" rx="30" ry="7" fill="#8a4523"/><ellipse cy="-1" rx="27" ry="5.5" fill="#c7743a"/><path d="M-13 -46Q-30 -40 -40 -62Q-46 -71 -58 -73L-56 -68Q-45 -65 -41 -56Q-31 -34 -14 -37Z" fill="url(#copper)"/><path d="M14 -64Q36 -62 31 -38Q27 -22 17 -18" stroke="#9a5228" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-18 -2Q-25 -8 -21 -16Q-30 -32 -16 -45L-9 -52L-9 -64Q-13 -68 -12 -72L12 -72Q13 -68 9 -64L9 -52L16 -45Q30 -32 21 -16Q25 -8 18 -2Z" fill="url(#copper)"/><path d="M-21 -16Q0 -11 21 -16M-9 -52L9 -52" stroke="#7a3a1c" stroke-width="1.6" fill="none"/><path d="M-12 -40Q-19 -30 -14 -20" stroke="#ffd9a8" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><path d="M-13 -72Q0 -88 13 -72Z" fill="url(#copper)"/><ellipse cy="-86" rx="4" ry="3" fill="#c7743a"/><ellipse cy="-93" rx="3" ry="4" fill="#b5652c"/><path d="M-1.5 -97L0 -106L1.5 -97Z" fill="#c7743a"/></g>`;
+ const thermos='';
+ return `<svg viewBox="0 0 600 430" role="img" aria-label="The family around the table"><defs><radialGradient id="glow" cx="50%" cy="20%" r="60%"><stop offset="0" stop-color="#ffc247" stop-opacity=".45"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a066"/><stop offset=".5" stop-color="#c06a33"/><stop offset="1" stop-color="#8a4523"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2a3c"/><stop offset="1" stop-color="#5a1726"/></linearGradient></defs>
+ <rect width="600" height="430" fill="url(#glow)"/>
+ <ellipse cx="300" cy="352" rx="295" ry="74" fill="#3a1a47"/><ellipse cx="300" cy="352" rx="268" ry="60" fill="none" stroke="#ffc247" stroke-width="2" stroke-dasharray="3 9" opacity=".5"/>
+ <line x1="300" y1="0" x2="300" y2="44" stroke="#dcc6e3" stroke-width="2"/><path d="M286 44h28l8 14-6 40h-32l-6-40z" fill="#ffc247"/><path d="M290 58h20l-3 34h-14z" fill="#fff6d6"/><path d="M284 98h32l-6 10h-20z" fill="#b5773a"/>
+ ${figs}
+ <ellipse cx="300" cy="312" rx="240" ry="64" fill="#3b0f19"/><ellipse cx="300" cy="298" rx="240" ry="64" fill="url(#wood)"/><ellipse cx="300" cy="296" rx="224" ry="57" fill="none" stroke="#e3b25a" stroke-width="3" stroke-dasharray="2 7" opacity=".8"/><ellipse cx="300" cy="296" rx="212" ry="52" fill="none" stroke="#e3b25a" stroke-width="1.2" opacity=".5"/>
+ ${glasses}${bowl}${dallah}
+ </svg>`}
+
+function Home(){HOME=1;const n=M().length;
+ show(`<div class="scr">${bar(btn('lang','العربية')+btn('vc',S.noVoice?'Host: muted':'Host: talking')+btn('snd',S.mute?'Sounds: off':'Sounds: on')+btn('fs','Full screen'),0)}<div class="home"><div class="hl"><h1>Weekly Family Night</h1><p class="mut lead">${n?`${M().filter(m=>!m.g).length} family members${M().some(m=>m.g)?(M().filter(m=>m.g).length>1?` and ${M().filter(m=>m.g).length} guests`:' and a guest'):''} ready. Everyone shares, then we play.`:'Add your family to start your first night.'}</p>
+ <div class="menu">${btn('start','Start the night<small>3 questions each</small>','p','',n?'data-af':'')}${btn('games','Games<small>The app is the judge</small>')}${btn('fam','Family<small>Add and order</small>','','',n?'':'data-af')}${btn('board','Scores<small>Who’s winning</small>')}</div></div>
+ <div class="scene">${scene()}</div></div></div>`,{acts:{lang:()=>{S.lang='ar';save();try{location.reload()}catch(e){}},vc:(v,b)=>{S.noVoice=!S.noVoice;save();if(S.noVoice){hush();b.textContent='Host: muted';return}b.textContent='Host: talking';say('hello')},snd:(v,b)=>{S.mute=!S.mute;save();b.textContent=S.mute?'Sounds: off':'Sounds: on';tick(1400)},start:()=>{if(!M().length)return need(1);Attend(SessStart,1,Home)},fs:()=>{try{const d=document.documentElement,r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}}})}
+
+function Family(){const fam=S.members.filter(m=>!m.g),gs=S.members.filter(m=>m.g),ix=m=>S.members.indexOf(m);
+ show(`<div class="scr fixh">${bar()}<h2 class="big">Family and guests</h2><form class="row addbar" data-a="add"><input class="in f" id="nm" maxlength="20" placeholder="Type a name" autocomplete="off" data-af>${btn('add','Add to family','p')}${btn('guest','Add as guest')}${S.members.length?btn('home','Done','p dn'):''}</form><div class="mscroll">
+ <div class="mlist">${fam.map((m,i)=>`<div class="mrow">${av(m)}<b>${esc(m.name)}</b>${i?btn('up','Move up','',ix(m)):''}${btn('del','Delete','',ix(m))}</div>`).join('')||'<p class="mut">No family members yet.</p>'}</div>
+ ${gs.length?`<h3 style="color:var(--teal)">Guests <span class="note">they join today only and are removed automatically tomorrow</span></h3><div class="mlist">${gs.map(m=>`<div class="mrow">${av(m)}<b>${esc(m.name)}</b><span class="tag" style="--qc:var(--teal)">Guest</span>${btn('del','Delete','',ix(m))}</div>`).join('')}</div><div class="row">${btn('delg','Delete all guests')}</div>`:''}
+ <p class="note">The family order here is the speaking order. Names are saved on this device.</p></div></div>`,
+ {acts:{add:()=>addM(false),guest:()=>addM(true),
+  del:i=>{const m=S.members.splice(+i,1)[0];if(m)delete S.scores[m.id];save();Family()},
+  delg:()=>{S.members.filter(m=>m.g).forEach(m=>delete S.scores[m.id]);S.members=S.members.filter(m=>!m.g);save();Family()},
+  up:i=>{i=+i;const f=S.members.filter(m=>!m.g),m=S.members[i],k=f.indexOf(m);if(k>0){const o=f[k-1],j=S.members.indexOf(o);S.members[j]=m;S.members[i]=o;save()}Family();refocus('up',S.members.indexOf(m))}},back:Home})}
+function addM(g){const v=$('#nm').value.trim();if(!v)return;const used=S.members.map(m=>m.color),m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,color:COLORS.find(c=>used.indexOf(c)<0)||pick(COLORS)};if(g){m.g=1;m.day=today();S.members.push(m)}else{const k=S.members.filter(x=>!x.g).length;S.members.splice(k,0,m)}save();Family();const i=$('#nm');if(i)i.focus()}
+
+function need(n,back){show(center(`<h2 class="big">You need ${n} players at least</h2><p class="mut lead">Add family members first.</p><div class="row">${btn('fam','Add family members','p','','data-af')}</div>`),{back:back||Home})}
+
+function Attend(next,min,back){
+ const draw=()=>{const ms=M(),p=P(),ok=p.length>=min;
+  show(`<div class="scr">${bar()}<h2 class="big">Who’s here today?</h2><p class="lead mut">Press anyone who isn’t here to take them out, and press again to bring them back.</p>
+  <div class="row att">${ms.map((m,j)=>btn('t',av(m)+`<span class="lbl"><b>${esc(m.name)}</b><small>${absent[m.id]?'Not here':m.g?'Guest':'Playing'}</small></span>`,absent[m.id]?'off':'on',m.id,!ok&&!j?'data-af':'')).join('')}</div>
+  <p class="lead" style="text-align:center">${p.length===ms.length?'Everyone is playing':`${p.length} of ${ms.length} playing`}${ok?'':` · You need ${min} at least`}</p>
+  <div class="row acts">${btn('go',p.length===ms.length?'We’re all here, let’s go':'Let’s start','p','',ok?'data-af':'disabled')}${p.length<ms.length?btn('all','Bring everyone back'):''}</div></div>`,
+  {acts:{t:id=>{if(absent[id])delete absent[id];else absent[id]=1;draw();refocus('t',id)},all:()=>{absent={};draw()},go:()=>{if(P().length>=min)next()}},back})};
+ draw()}
+
+function SessStart(){if(!P().length)return need(1);
+ const n=P().length;
+ show(center(`<h2 class="big">This week’s night</h2><p class="mut lead">Everyone answers all three questions. For each question, draw a name or choose who talks. Nobody goes twice until everyone has answered.</p><ul class="qlist">${QS.map((q,i)=>`<li style="--qc:${q.c}"><i></i><b>${i+1}. ${q.l}:</b>&nbsp;${q.t.join(' ')}</li>`).join('')}</ul><p class="lead">${n} ${n===1?'player':'players'} × 3 questions = ${n*QS.length} turns</p><div class="row acts">${btn('go','Start','p','','data-af')}</div>`),{acts:{go:Sess},back:Home})}
+
+function Sess(){const ms=P(),n=ms.length;let qi=0,pool=shuffle(ms),done=[],sec=0,cur=null;
+ const Qn=()=>QS[qi];
+ const chips=()=>`<div class="chips">${ms.map(x=>`<span class="chip ${cur&&x.id===cur.id?'on':done.indexOf(x.id)>-1?'done':''}">${av(x)}${esc(x.name)}</span>`).join('')}</div>`;
+ const qHtml=(Q,sm)=>Q.t.length>1?`<ul class="qs${sm?' sm':''}">${Q.t.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<h2 class="qt${sm?' sm':''}">${Q.t[0]}</h2>`;
+ const head=()=>`<span class="tag" style="--qc:${Qn().c}">Question ${qi+1} of ${QS.length} · ${Qn().l} · answered ${done.length-(cur?1:0)} of ${n}</span>`;
+ const ask=()=>{cur=null;show(`<div class="scr">${SV('q'+qi)}${bar()}${chips()}<div class="center">${head()}${qHtml(Qn())}<div class="row">${btn('draw','Draw: who’s talking?','p','','data-af')}${btn('choose','We’ll choose')}</div></div></div>`,{acts:{draw,choose},back:Home})};
+ const choose=()=>show(`<div class="scr">${bar()}${chips()}<div class="center">${head()}${qHtml(Qn(),1)}<p class="lead">Who wants to talk?</p><div class="row">${ms.filter(x=>pool.indexOf(x)>-1).map((x,j)=>btn('who',av(x)+esc(x.name),'mem',x.id,j?'':'data-af')).join('')}</div><div class="row">${btn('back','Back')}</div></div></div>`,{acts:{who:id=>{const m=pool.filter(x=>x.id===id)[0];pool=pool.filter(x=>x.id!==id);speak(m)},back:ask},back:ask});
+ const draw=()=>{const cand=pool.slice(),m=pool.pop();
+  const face=x=>`${av(x,'xl')}<h2 class="huge" style="font-size:3.8rem">${esc(x.name)}</h2>`;
+  show(`<div class="scr">${bar()}${chips()}<div class="center">${head()}${qHtml(Qn(),1)}<div class="row" id="sp">${face(pick(cand))}</div><p class="mut lead">Drawing a name...</p></div></div>`,{back:Home});
+  let k=0;T=setInterval(()=>{const e=$('#sp');if(e)e.innerHTML=face(cand[k++%cand.length])},110);
+  TO=setTimeout(()=>{beep();speak(m)},cand.length>1?1800:300)};
+ const speak=m=>{cur=m;done.push(m.id);sec=0;const lastQ=qi>=QS.length-1;
+  const lbl=pool.length?'Who’s next?':lastQ?'We’re done talking':`Question ${qi+2}: ${QS[qi+1].l}`;
+  show(`<div class="scr">${SV('sp')}${bar()}${chips()}<div class="center">${head()}<div class="row">${av(m,'xl')}<h2 class="huge" style="font-size:3.8rem">${esc(m.name)}</h2></div>${qHtml(Qn(),1)}<p class="mut">Talking time <b id="sw">00:00</b></p>
+  <div class="row">${btn('next',lbl,'p','','data-af')}${pool.length?btn('redo','Not ready? Choose someone else'):''}</div></div></div>`,
+  {acts:{next:()=>{if(pool.length)return ask();qi++;if(qi>=QS.length)return SessDone();pool=shuffle(ms);done=[];ask()},redo:()=>{done.pop();pool.unshift(m);ask()}},back:Home,undo:()=>{done.pop();pool.push(m);cur=null}});
+  T=setInterval(()=>{sec++;const c=$('#sw');if(c)c.textContent=fmt(sec)},1000)};
+ ask()}
+
+function SessDone(){show(center(`<h2 class="huge" style="font-size:5.5rem">Well done, everyone</h2><p class="lead mut">We heard from everyone. Now it’s game time.</p><div class="row">${btn('games','On to the games','p','','data-af')}${btn('home','Home')}</div>`),{back:Home})}
+
+const GAMES=[
+ {k:'spy',t:'Spy',d:'Everyone knows the word except the spy. Catch them before they catch on.',min:3,fn:SpySetup},
+ {k:'maf',t:'Mafia',d:'Secret roles, night and day, and the app narrates.',min:5,fn:MafiaSetup},
+ {k:'tab',t:'Taboo',d:'Describe the word to your team without the forbidden words.',min:4,fn:TabooSetup},
+ {k:'act',t:'Charades',d:'Act it out without talking, three difficulty levels.',min:2,fn:()=>WordSetup('act')},
+ {k:'mut',t:'Silent Shows',d:'Act out a cartoon or a Disney movie.',min:2,fn:()=>WordSetup('mute')},
+ {k:'drw',t:'Draw It',d:'Draw the word while the others guess.',min:2,fn:()=>WordSetup('draw')},
+ {k:'gue',t:'Who Am I?',d:'Turn your back and ask yes-or-no questions to find the word.',min:3,fn:GuessSetup},
+ {k:'prv',t:'Guess the Proverb',d:'A proverb in emoji, or finish the first half.',min:2,fn:Prov},
+ {k:'chn',t:'Word Chain',d:'Each word starts with the last letter. Get stuck and you are out.',min:2,fn:ChainSetup},
+ {k:'jhn',t:'Name Animal Plant',d:'English, Turkish or Arabic letters, and the app keeps score.',min:2,fn:JhnSetup},
+ {k:'who',t:'Who Among Us?',d:'A funny question, and on the count everyone points.',min:2,fn:Who}];
+function Games(){show(`<div class="scr">${bar(btn('board','Scores'))}<h2 class="big">Games</h2><div class="grid">${GAMES.map((g,i)=>btn('g',`<h3>${g.t}</h3><span>${g.d}</span><em>${g.min} or more players</em>`,'game',g.k,i?'':'data-af')).join('')}</div></div>`,
+ {acts:{g:k=>{const g=GAMES.find(x=>x.k===k);if(M().length<g.min)return need(g.min,Games);Attend(g.fn,g.min,Games)}},back:Home})}
+
+let spyCats=['Places','Food'],spyN=1;
+function SpySetup(){const cats=Object.keys(SPY);if(P().length<5)spyN=1;
+ const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">Spy</h2><p class="mut lead" style="max-width:60ch">Each player sees their role alone while the others look away. Everyone knows the word except the spy, who tries to work it out from your questions without getting caught.</p>
+ <h3>Topics</h3><div class="row">${cats.map(c=>btn('cat',c,spyCats.includes(c)?'on':'',c)).join('')}</div>
+ ${P().length>=5?`<h3>Number of spies</h3><div class="row">${[1,2].map(x=>btn('n',x===1?'One spy':'Two spies',spyN===x?'on':'',x)).join('')}</div>`:''}
+ <div class="row acts">${btn('go','Start the game','p','','data-af')}</div></div>`,
+ {acts:{cat:c=>{if(spyCats.includes(c)){if(spyCats.length>1)spyCats=spyCats.filter(x=>x!==c)}else spyCats.push(c);draw();refocus('cat',c)},n:x=>{spyN=+x;draw();refocus('n',x)},go:SpyPlay},back:Games});
+ draw()}
+
+function SpyPlay(){const ms=P(),order=shuffle(ms),spies=new Set(shuffle(ms).slice(0,spyN).map(m=>m.id)),cat=pick(spyCats),word=pick(SPY[cat]);let i=0;
+ const spyNames=ms.filter(m=>spies.has(m.id)).map(m=>esc(m.name)).join(' and ');
+ const pass=()=>{const m=order[i];show(center(`<p class="mut lead">Pass the remote to</p>${av(m,'xl')}<h2 class="big">${esc(m.name)}</h2><p class="lead">Everyone else, look away or close your eyes</p><div class="row">${btn('see','See your role','p','','data-af')}</div>`),{acts:{see:reveal},back:Games})};
+ const reveal=()=>{const m=order[i],sp=spies.has(m.id);
+  show(center((sp?`<span class="tag" style="--qc:var(--pink)">Secret</span><h2 class="huge" style="color:var(--pink)">You’re the spy</h2><p class="lead mut">You don’t know the word. Topic: ${cat}. Listen to their questions and work it out without getting caught.</p>`
+   :`<p class="mut lead">Topic: ${cat}</p><h2 class="huge">${word}</h2><p class="lead mut">Don’t say the word. Ask and answer so it’s clear you know it.</p>`)+`<div class="row">${btn('hide',i<order.length-1?'Hide and pass it on':'Hide and start the questions','p','','data-af')}</div>`),
+  {acts:{hide:()=>{i++;i<order.length?pass():talk()}},back:Games})};
+ const talk=()=>{const first=pick(ms);
+  show(center(`${SV('s_talk')}<p class="mut lead">Topic: ${cat}</p><h2 class="big">${esc(first.name)} asks the first question</h2><p class="lead">Take turns asking each other about the word. Watch for strange answers.</p><div class="huge" id="cd"></div><div class="tbar"><i id="tb"></i></div><p class="lead" id="tn"></p><div class="row">${btn('vote','Time to vote','p','','data-af')}</div>`),{acts:{vote},back:Games});
+  countdown(Math.max(180,ms.length*45),()=>{const t=$('#tn');if(t)t.textContent='Time’s up! Vote now.'})};
+ const vote=()=>show(center(`${SV('s_vote')}<h2 class="big">Who’s the spy?</h2><p class="mut lead">Agree on one person and choose them</p><div class="row">${ms.map((m,j)=>btn('acc',av(m)+esc(m.name),'mem',m.id,j?'':'data-af')).join('')}</div>`),{acts:{acc},back:Games});
+ const acc=id=>{const m=ms.find(x=>x.id===id);
+  if(spies.has(id))show(center(`${SV('s_caught')}<h2 class="huge" style="font-size:5rem">Caught!</h2><p class="big">${esc(m.name)} was a spy</p><p class="lead mut">But they get one last chance: guess the word.</p><div class="row">${btn('no','Didn’t get it','p','','data-af')}${btn('ok','Got it')}</div>`),
+   {acts:{ok:()=>{spies.forEach(s=>addPts(s,2));end('The spy guessed the word and wins','+2 for the spy')},no:()=>{ms.forEach(x=>{if(!spies.has(x.id))addPts(x.id,1)});end('The family wins!','+1 for everyone who is not a spy')}},back:Games});
+  else{spies.forEach(s=>addPts(s,2));end(`Wrong! The spy was ${spyNames}`,'+2 for the spy')}};
+ const end=(msg,pts)=>show(center(`${SV(msg.indexOf('Wrong')===0?'s_wrong':msg.indexOf('The family')===0?'s_famwin':'s_spywin')}<h2 class="big">${msg}</h2><span class="tag">${pts}</span><p class="mut lead">The word was</p><div class="huge">${word}</div><div class="row">${btn('again','New round','p','','data-af')}${btn('board','Scores')}${btn('games','Games')}</div>`),{acts:{again:SpyPlay},back:Games});
+ pass()}
+
+let jhnTime=90,usedL=[],jhnLang='English';
+function JhnSetup(){
+ const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">Name Animal Plant</h2><p class="lead mut" style="max-width:62ch">Everyone needs paper and a pen. The app draws a letter and you write a ${CATSL[jhnLang].join(', ')} starting with that letter. The first to finish shouts stop, or the time runs out.</p>
+ <p class="lead">Scoring: an answer nobody else wrote <b>10</b>, a shared answer <b>5</b>, blank or wrong <b>0</b></p>
+ <h3>Letters</h3><div class="row">${Object.keys(LETS).map(l=>btn('lg',l==='عربي'?'Arabic':l,jhnLang===l?'on':'',l)).join('')}</div>
+ <h3>Time</h3><div class="row">${[60,90,120].map(t=>btn('t',t+' seconds',jhnTime===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','Draw a letter','p','','data-af')}</div></div>`,
+ {acts:{lg:l=>{jhnLang=l;draw();refocus('lg',l)},t:t=>{jhnTime=+t;draw();refocus('t',t)},go:JhnRound},back:Games});
+ draw()}
+function JhnRound(){const AL=LETS[jhnLang],CS=CATSL[jhnLang];let pool=AL.filter(l=>usedL.indexOf(l)<0);if(!pool.length){usedL=usedL.filter(l=>AL.indexOf(l)<0);pool=AL}const L=pick(pool);usedL.push(L);
+ show(center(`<p class="mut lead">Drawing a letter</p><div class="huge xxl" id="lt">${pick(AL)}</div>`),{back:Games});
+ T=setInterval(()=>{const e=$('#lt');if(e)e.textContent=pick(AL)},90);
+ TO=setTimeout(()=>{show(center(`${SV('j_go')}<p class="mut lead">Letter</p><div class="huge xxl">${L}</div><div class="row">${CS.map(c=>`<span class="tag" style="--qc:var(--teal)">${c}</span>`).join('')}</div><div class="huge" id="cd" style="font-size:4rem"></div><div class="tbar"><i id="tb"></i></div><div class="row">${btn('stop','Stop! Someone finished','p','','data-af')}</div>`),{acts:{stop:()=>JhnScore(L)},back:Games});countdown(jhnTime,()=>TO=setTimeout(()=>JhnScore(L),1200))},1500)}
+function JhnScore(L){const ms=P(),vals=ms.map(()=>CATSL[jhnLang].map(()=>0)),sum=mi=>vals[mi].reduce((a,b)=>a+b,0);
+ show(`<div class="scr">${bar()}<h2 class="big">Score the letter ${L}</h2><p class="lead mut">Everyone reads their answers. Press a box to set 10, 5 or 0.</p>
+ <div class="scroll"><div class="tbl"><div class="tr"><div class="th nm">Name</div>${CATSL[jhnLang].map(c=>`<div class="th">${c}</div>`).join('')}<div class="th">Total</div></div>
+ ${ms.map((m,mi)=>`<div class="tr"><div class="nm">${av(m)}${esc(m.name)}</div>${CATSL[jhnLang].map((c,ci)=>btn('cell','0','cell v0',mi+','+ci,mi||ci?'':'data-af')).join('')}<div class="tot" id="t${mi}">0</div></div>`).join('')}</div></div>
+ <div class="row">${btn('done','Save scores','p')}</div></div>`,
+ {acts:{cell:(v,b)=>{const[mi,ci]=v.split(',').map(Number),nv={0:10,10:5,5:0}[vals[mi][ci]];vals[mi][ci]=nv;b.textContent=nv;b.className='b f cell v'+nv;$('#t'+mi).textContent=sum(mi)},
+  done:()=>{ms.forEach((m,mi)=>addPts(m.id,sum(mi)));const top=Math.max(...ms.map((_,mi)=>sum(mi))),win=ms.filter((_,mi)=>sum(mi)===top).map(m=>esc(m.name)).join(' and ');
+   show(center(`<p class="mut lead">Winner of letter ${L}</p><h2 class="huge" style="font-size:5rem">${top?win:'Nobody scored'}</h2>${top?`<span class="tag">${top} points</span>`:''}<div class="row">${btn('again','New letter','p','','data-af')}${btn('board','Scores')}${btn('games','Games')}</div>`),{acts:{again:JhnRound},back:Games})}},back:Games})}
+
+const WG={
+ act:{t:'Charades',L:ACT,lvl:'Medium',time:60,h:'Difficulty',d:'Each turn, one player sees a word alone and acts it out with no sounds and no spelling. If the others get it before time runs out, the actor and the guesser each get a point.',see:'Act it out silently',doing:'is acting'},
+ draw:{t:'Draw It',L:DRAW,lvl:'Easy',time:90,h:'Difficulty',d:'Each turn, one player sees a word alone and draws it on paper or a board, with no letters or numbers. If the others get it before time runs out, the artist and the guesser each get a point.',see:'Draw it, no letters or numbers',doing:'is drawing'},
+ mute:{t:'Silent Shows',L:SHOWS,lvl:'Cartoons',time:90,h:'Type',d:'Each turn, one player sees a cartoon or Disney movie and acts it out without talking. They can show with their fingers how many words are in the title.',see:'Act it out without talking',doing:'is acting'}};
+let usedW=[];
+function WordSetup(k){const g=WG[k];
+ const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">${g.t}</h2><p class="lead mut" style="max-width:62ch">${g.d}</p>
+ <h3>${g.h}</h3><div class="row">${Object.keys(g.L).map(l=>btn('l',l,g.lvl===l?'on':'',l)).join('')}</div>
+ <h3>Time per turn</h3><div class="row">${[45,60,90,120].map(t=>btn('t',t+' seconds',g.time===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','Let’s start','p','','data-af')}</div></div>`,
+ {acts:{l:l=>{g.lvl=l;draw();refocus('l',l)},t:t=>{g.time=+t;draw();refocus('t',t)},go:()=>WordTurn(k,shuffle(P()),0)},back:Games});
+ draw()}
+function WordTurn(k,order,i){const g=WG[k],m=order[i%order.length],nx=order[(i+1)%order.length];let w;
+ const newWord=()=>{const all=g.L[g.lvl];let pool=all.filter(x=>usedW.indexOf(x)<0&&x!==w);if(!pool.length){usedW=usedW.filter(x=>all.indexOf(x)<0);pool=all.filter(x=>x!==w)}w=pick(pool);usedW.push(w)};newWord();
+ const see=()=>show(center(`<p class="mut lead">Your word, ${esc(m.name)}</p><span class="tag" style="--qc:var(--teal)">${g.lvl}</span><div class="huge">${w}</div><p class="lead mut">${g.see}</p><div class="row acts">${btn('go','Ready, start the clock','p','','data-af')}${btn('swap','Don’t know it, change it')}</div>`),{acts:{go:play,swap:()=>{newWord();see()}},back:Games});
+ const play=()=>{show(center(`${SV('w_play')}<h2 class="big">${esc(m.name)} ${g.doing}</h2><div class="huge" id="cd"></div><div class="tbar"><i id="tb"></i></div><div class="row">${btn('got','They got it!','p','','data-af')}${btn('give','We give up')}</div>`),{acts:{got:who,give:()=>res(null)},back:Games});countdown(g.time,()=>res(null))};
+ const who=()=>{clearInterval(T);addPts(m.id,1);const o=P().filter(x=>x.id!==m.id);show(center(`<h2 class="big">Who guessed first?</h2>${memBtns(o,'w')}<div class="row">${btn('skip','All together')}</div>`),{acts:{w:id=>{addPts(id,1);res(o.find(x=>x.id===id))},skip:()=>res(m)},back:Games})};
+ const res=by=>show(center(`${SV(by?'w_bravo':'timeout')}<h2 class="big">${by?`Bravo! A point for ${esc(m.name)}${by.id!==m.id?` and ${esc(by.name)}`:''}`:'Time’s up'}</h2><p class="mut lead">The word was</p><div class="huge">${w}</div><div class="row">${btn('next',`Next turn: ${esc(nx.name)}`,'p','','data-af')}${btn('board','Scores')}${btn('games','Games')}</div>`),{acts:{next:()=>WordTurn(k,order,i+1)},back:Games});
+ show(center(`${SV('w_turn')}<p class="mut lead">Turn:</p>${av(m,'xl')}<h2 class="big">${esc(m.name)}</h2><p class="lead">Only ${esc(m.name)} looks at the screen, everyone else close your eyes</p><div class="row">${btn('see','See the word','p','','data-af')}</div>`),{acts:{see},back:Games})}
+
+function Who(){let qs=shuffle(WHO),i=0;
+ const ask=()=>show(center(`${SV('wq'+WHO.indexOf(qs[i]))}<span class="tag" style="--qc:var(--pink)">Question ${i+1}</span><h2 class="qt">${qs[i]}</h2><p class="lead mut">When the count ends, everyone points at the person they think of, at the same moment.</p><div class="row">${btn('count','Start the count','p','','data-af')}${btn('next','Another question')}</div>`),{acts:{count:cnt,next},back:Games});
+ const next=()=>{i++;if(i>=qs.length){qs=shuffle(WHO);i=0}ask()};
+ const cnt=()=>{let n=3;show(center(`${SV('c3')}<h2 class="qt">${qs[i]}</h2><div class="huge xxl" id="c3">3</div>`),{back:Games});
+  T=setInterval(()=>{n--;const e=$('#c3');if(n>0){if(e)e.textContent=n;say(n===2?'c2':'c1')}else{clearInterval(T);beep();pickWho()}},1000)};
+ const pickWho=()=>show(center(`${SV('point')}<h2 class="huge" style="font-size:5rem">Point!</h2><p class="lead">Who got pointed at most?</p><div class="row">${P().map((m,j)=>btn('w',av(m)+esc(m.name),'mem',m.id,j?'':'data-af')).join('')}</div><div class="row">${btn('next','Another question')}</div>`),
+  {acts:{next,w:id=>{const m=M().find(x=>x.id===id);show(center(`<p class="mut lead">${qs[i]}</p>${av(m,'xl')}<h2 class="huge" style="font-size:5rem">${esc(m.name)}</h2><p class="lead">The family has spoken</p><div class="row">${btn('next','Another question','p','','data-af')}${btn('games','Games')}</div>`),{acts:{next},back:Games})}},back:Games});
+ ask()}
+
+
+const pass=(order,i,content,onHide,lastLbl)=>{const m=order[i];
+ show(center(`${SV('pass')}<p class="mut lead">Pass the remote to</p>${av(m,'xl')}<h2 class="big">${esc(m.name)}</h2><p class="lead">Everyone else, look away or close your eyes</p><div class="row">${btn('see','See your role','p','','data-af')}</div>`),
+ {acts:{see:()=>show(center(content(m)+`<div class="row">${btn('hide',i<order.length-1?'Hide and pass it on':lastLbl,'p','','data-af')}</div>`),{acts:{hide:()=>i<order.length-1?pass(order,i+1,content,onHide,lastLbl):onHide()},back:Games})},back:Games})};
+const memBtns=(list,a)=>`<div class="row">${list.map((m,j)=>btn(a,av(m)+esc(m.name),'mem',m.id,j?'':'data-af')).join('')}</div>`;
+const endRow=again=>`<div class="row">${btn('again',again,'p','','data-af')}${btn('board','Scores')}${btn('games','Games')}</div>`;
+
+/* ---------- Mafia ---------- */
+const RN={maf:'Mafia',doc:'Doctor',det:'Detective',cit:'Citizen'},RC={maf:'var(--pink)',doc:'var(--teal)',det:'#8fb8ff',cit:'var(--acc)'};
+const RD={maf:'Every night you agree with the other mafia on a victim. During the day, act normal and stay hidden.',doc:'Every night you choose someone to protect from the mafia. You can protect yourself.',det:'Every night you check one player, and the app tells you if they are mafia.',cit:'You have no power at night. During the day, discuss and vote to find the mafia.'};
+const MST={'Night falls':'m_night','Mafia, close your eyes':'m_maf_close','Doctor’s turn':'m_doc','Doctor, close your eyes':'m_doc_close','Detective’s turn':'m_det','Detective, close your eyes':'m_det_close','Mafia: who do you want to eliminate?':'m_maf_pick','Doctor: who do you protect tonight?':'m_doc_pick','Detective: who do you want to check?':'m_det_pick'};
+const mafN=n=>n<=6?1:n<=9?2:3;
+function MafiaSetup(){const n=P().length,k=mafN(n);
+ show(center(`${SV('m_intro')}<h2 class="big">Mafia</h2><p class="lead mut" style="max-width:60ch">Everyone gets a secret role. At night the mafia choose a victim, the doctor protects someone and the detective checks someone. During the day you discuss and vote someone out. The app is the narrator.</p>
+ <div class="row">${[['maf',k],['doc',1],['det',1],['cit',n-k-2]].map(([r,c])=>`<span class="tag" style="--qc:${RC[r]}">${RN[r]} × ${c}</span>`).join('')}</div>
+ <p class="lead">The citizens win when all the mafia are out. The mafia win when they equal the rest.</p>${endRow('Deal the roles')}`),{acts:{again:MafiaPlay},back:Games})}
+function MafiaPlay(){const ms=P(),k=mafN(ms.length),role={},alive={};
+ shuffle(ms).forEach((m,i)=>{role[m.id]=i<k?'maf':i===k?'doc':i===k+1?'det':'cit';alive[m.id]=1});
+ const A=()=>ms.filter(m=>alive[m.id]),mafs=()=>ms.filter(m=>role[m.id]==='maf'),names=l=>l.map(m=>esc(m.name)).join(' and ');
+ const roleCard=m=>{const r=role[m.id],o=mafs().filter(x=>x.id!==m.id);return `<span class="tag" style="--qc:${RC[r]}">Secret</span><h2 class="huge" style="color:${RC[r]};font-size:5.5rem">${RN[r]}</h2><p class="lead mut" style="max-width:50ch">${RD[r]}</p>${r==='maf'&&o.length?`<p class="lead">Your fellow mafia: <b>${names(o)}</b></p>`:''}`};
+ let victim=null,saved=null,night=1;
+ const step=(title,txt,next)=>show(center(`${SV(MST[title]||title+'. '+txt)}<span class="tag" style="--qc:#8fb8ff">Night ${night}</span><h2 class="big">${title}</h2><p class="lead">${txt}</p><div class="row">${btn('ok','OK','p','','data-af')}</div>`),{acts:{ok:next},back:Games});
+ const choose=(title,list,cb)=>show(center(`${SV(MST[title]||title)}<span class="tag" style="--qc:#8fb8ff">Night ${night}</span><h2 class="big">${title}</h2>${memBtns(list,'c')}`),{acts:{c:id=>cb(ms.find(x=>x.id===id))},back:Games});
+ const alv=r=>A().some(m=>role[m.id]===r);
+ const nightStart=()=>{victim=saved=null;step('Night falls','Everyone close your eyes. Only the mafia open their eyes and take the remote.',()=>choose('Mafia: who do you want to eliminate?',A().filter(m=>role[m.id]!=='maf'),v=>{victim=v;step('Mafia, close your eyes','Put the remote back in the middle and close your eyes.',doc)}))};
+ const doc=()=>{if(!alv('doc'))return det();step('Doctor’s turn','Doctor, open your eyes and take the remote.',()=>choose('Doctor: who do you protect tonight?',A(),v=>{saved=v;step('Doctor, close your eyes','Put the remote back in the middle and close your eyes.',det)}))};
+ const det=()=>{if(!alv('det'))return morning();step('Detective’s turn','Detective, open your eyes and take the remote.',()=>choose('Detective: who do you want to check?',A().filter(m=>role[m.id]!=='det'),v=>{const y=role[v.id]==='maf';
+  show(center(`<p class="lead mut">${esc(v.name)}</p><h2 class="huge" style="color:${y?'var(--pink)':'var(--teal)'};font-size:5.5rem">${y?'Mafia!':'Not mafia'}</h2><div class="row">${btn('ok','Got it, hide','p','','data-af')}</div>`),{acts:{ok:()=>step('Detective, close your eyes','Put the remote back in the middle and close your eyes.',morning)},back:Games})}))};
+ const morning=()=>{const dead=victim&&(!saved||saved.id!==victim.id)?victim:null;if(dead)alive[dead.id]=0;
+  show(center(`${SV(dead?'m_dead':'m_saved')}<h2 class="big">Good morning! Everyone open your eyes</h2>${dead?`${av(dead,'xl')}<p class="big">The mafia eliminated ${esc(dead.name)}</p><span class="tag" style="--qc:${RC[role[dead.id]]}">${RN[role[dead.id]]}</span>`:`<p class="big">The mafia tried, but the doctor saved the victim!</p><p class="lead mut">Nobody was eliminated tonight.</p>`}<div class="row">${btn('ok','To the discussion','p','','data-af')}</div>`),{acts:{ok:()=>check()||day()},back:Games})};
+ const day=()=>{show(center(`${SV('m_day')}<span class="tag">Day</span><h2 class="big">Who do you think is mafia?</h2><div class="chips" style="justify-content:center">${A().map(m=>`<span class="chip">${av(m)}${esc(m.name)}</span>`).join('')}</div><div class="huge" id="cd" style="font-size:4.5rem"></div><div class="tbar"><i id="tb"></i></div><p class="lead" id="tn">Discuss and defend yourselves</p><div class="row">${btn('ok','Time to vote','p','','data-af')}</div>`),{acts:{ok:vote},back:Games});
+  countdown(Math.max(90,A().length*25),()=>{const t=$('#tn');if(t)t.textContent='Time’s up! Vote now.'})};
+ const vote=()=>show(center(`${SV('m_vote')}<h2 class="big">Who do you vote out?</h2><p class="lead mut">Whoever gets the most votes is out</p>${memBtns(A(),'v')}<div class="row">${btn('none','Nobody')}</div>`),{acts:{v:id=>{const m=ms.find(x=>x.id===id);alive[id]=0;
+  show(center(`${SV('m_out')}${av(m,'xl')}<h2 class="big">${esc(m.name)} is out</h2><span class="tag" style="--qc:${RC[role[id]]}">${RN[role[id]]}</span><div class="row">${btn('ok','Continue','p','','data-af')}</div>`),{acts:{ok:()=>check()||(night++,nightStart())},back:Games})},none:()=>{night++;nightStart()}},back:Games});
+ const check=()=>{const mf=A().filter(m=>role[m.id]==='maf').length,ot=A().length-mf;if(mf&&mf<ot)return false;const w=mf?'maf':'cit';
+  ms.forEach(m=>{if((role[m.id]==='maf')===(w==='maf'))addPts(m.id,2)});
+  show(`<div class="scr">${SV(w==='maf'?'m_win_maf':'m_win_cit')}${bar()}<div class="center"><h2 class="huge" style="font-size:5rem;color:${w==='maf'?'var(--pink)':'var(--teal)'}">${w==='maf'?'The mafia wins!':'The citizens win!'}</h2><span class="tag">+2 for each winner</span>
+  <div class="row">${ms.map(m=>`<span class="chip">${av(m)}${esc(m.name)}: ${RN[role[m.id]]}</span>`).join('')}</div>${endRow('New round')}</div></div>`,{acts:{again:MafiaPlay},back:Games});return true};
+ pass(shuffle(ms),0,roleCard,nightStart,'Hide and start the night')}
+
+/* ---------- Taboo ---------- */
+let tabooTime=60;
+function TabooSetup(){let tm=[[],[]];const mk=()=>{tm=[[],[]];shuffle(P()).forEach((m,i)=>tm[i%2].push(m))};mk();
+ const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">Taboo</h2><p class="lead mut" style="max-width:62ch">One player describes the word to their team without saying it or any forbidden word. For each card, their team closes their eyes for 10 seconds while the describer memorizes it, then it hides and the clock runs. The other team watches, and a forbidden word costs a point.</p>
+ <div class="row" style="align-items:flex-start">${tm.map((t,i)=>`<div class="mrow" style="flex-direction:column;align-items:flex-start;min-width:18rem"><b style="color:${i?'var(--teal)':'var(--acc)'}">${TN[i]}</b>${t.map(m=>`<span class="nm">${av(m)}${esc(m.name)}</span>`).join('')}</div>`).join('')}</div>
+ <h3>Time per turn</h3><div class="row">${[45,60,90].map(t=>btn('t',t+' seconds',tabooTime===t?'on':'',t)).join('')}</div>
+ <div class="row acts">${btn('go','Let’s start','p','','data-af')}${btn('mix','Shuffle teams')}</div></div>`,{acts:{t:t=>{tabooTime=+t;draw();refocus('t',t)},mix:()=>{mk();draw();refocus('mix','')},go:()=>TabooPlay(tm)},back:Games});
+ draw()}
+const TN=['Team Sun','Team Moon'];
+function TabooPlay(tm){let ti=0,ptr=[0,0],sc=[0,0],deck=shuffle(TABOO),di=0;
+ const next=()=>{if(di>=deck.length){deck=shuffle(TABOO);di=0}return deck[di++]};
+ const scores=()=>`<div class="row">${TN.map((n,i)=>`<span class="tag" style="--qc:${i?'var(--teal)':'var(--acc)'}">${n}: ${sc[i]}</span>`).join('')}</div>`;
+ const turn=()=>{const g=tm[ti][ptr[ti]%tm[ti].length];
+  show(center(`${SV('t_turn')}${scores()}<p class="lead mut">Turn: ${TN[ti]}</p>${av(g,'xl')}<h2 class="big">${esc(g.name)} is explaining</h2><p class="lead">${TN[ti]} guesses, and ${TN[1-ti]} watches for forbidden words.</p><div class="row acts">${btn('go','Start the clock','p','','data-af')}${btn('end','End game')}</div>`),{acts:{go:()=>play(g),end:fin},back:Games})};
+ const play=g=>{let c=next(),got=0,left=tabooTime,pk=10,st='peek';
+  const col=ti?'var(--teal)':'var(--acc)';
+  show(center(`<span class="tag" style="--qc:${col}">${TN[ti]} · ${esc(g.name)} is explaining</span><div id="card"></div><p class="lead" id="msg"></p><div class="huge" id="cd" style="font-size:3.5rem">${fmt(left)}</div><div class="tbar"><i id="tb"></i></div><div class="row" id="btns"></div>`),
+  {acts:{ready:()=>run(),ok:()=>{sc[ti]++;got++;addPts(g.id,1);peek()},bad:()=>{sc[ti]--;peek()},skip:()=>peek()},back:Games});
+  const set=(id,h)=>{const e=$('#'+id);if(e)e.innerHTML=h};
+  const peek=()=>{if(st==='peek')return;c=next();st='peek';pk=10;draw()};
+  const run=()=>{st='run';draw()};
+  const draw=()=>{if(st==='peek'){set('card',`<div class="huge" style="font-size:5.5rem">${c[0]}</div><p class="mut lead">Don’t say:</p><div class="row">${c[1].map(w=>`<span class="tag" style="--qc:var(--pink);font-size:1.6rem">${w}</span>`).join('')}</div>`);
+    set('msg',`<b style="color:${col}">${TN[ti]}: close your eyes!</b> The word hides in <b id="pk">${pk}</b> seconds`);set('btns',btn('ready','Got it, hide it','p','','data-af'));say(ti?'t_close_moon':'t_close_sun')}
+   else{set('card',`<div class="huge" style="font-size:5.5rem">?</div>`);set('msg',`<b style="color:${col}">${TN[ti]}: open your eyes and guess!</b>`);say(ti?'t_open_moon':'t_open_sun');set('btns',btn('ok','Correct!','p','','data-af')+btn('bad','Said a forbidden word')+btn('skip','Skip'))}
+   const f=$('#btns [data-af]');if(f)f.focus({preventScroll:true})};
+  draw();
+  T=setInterval(()=>{if(st==='peek'){pk--;const e=$('#pk');if(e)e.textContent=pk;if(pk<=0){tick(1000);run()}return}
+   left--;const e=$('#cd');if(e)e.textContent=fmt(left);const t=$('#tb');if(t)t.style.width=(left/tabooTime*100)+'%';
+   if(left<=0){clearInterval(T);T=null;beep();ptr[ti]++;ti=1-ti;show(center(`${SV('timeout')}<h2 class="big">Time’s up!</h2><p class="lead">${esc(g.name)} explained ${got} ${got===1?'word':'words'}</p>${scores()}<div class="row">${btn('go',`Turn for ${TN[ti]}`,'p','','data-af')}${btn('end','End game')}</div>`),{acts:{go:turn,end:fin},back:Games})}},1000)};
+ const fin=()=>show(center(`${scores()}<h2 class="huge" style="font-size:5rem">${sc[0]===sc[1]?'It’s a tie!':`Winner: ${TN[sc[0]>sc[1]?0:1]}`}</h2>${endRow('New game')}`),{acts:{again:TabooSetup},back:Games});
+ turn()}
+
+/* ---------- Finish it ---------- */
+let provMode='Emoji';
+function Prov(){
+ show(center(`<h2 class="big">Guess the Proverb</h2><p class="lead mut" style="max-width:60ch">Emoji: a proverb drawn in emoji, and the first to guess it gets a point. Finish it: see the first half and complete it.</p><div class="row">${['Emoji','Finish it'].map(x=>btn('m',x,provMode===x?'on':'',x)).join('')}</div>${endRow('Let’s start')}`),{acts:{m:x=>{provMode=x;Prov();refocus('m',x)},again:ProvPlay},back:Games})}
+function ProvPlay(){const em=provMode==='Emoji',src=em?EMO:PROV;let qs=shuffle(src),i=0;
+ const ask=()=>{const q=qs[i];show(center(`<span class="tag" style="--qc:var(--teal)">Proverb ${i+1}</span>${em?`<div class="emo">${q[0]}</div><p class="lead mut">What’s the proverb?</p>`:`<h2 class="qt">${q[0]} <span style="color:var(--acc)">...</span></h2><p class="lead mut">Who can finish it first?</p>`}<div class="row">${btn('show','Reveal the answer','p','','data-af')}${btn('skip','Another proverb')}</div>`),{acts:{show:reveal,skip:next},back:Games})};
+ const reveal=()=>{const q=qs[i];show(center(`${em?`<div class="emo sm">${q[0]}</div><h2 class="qt" style="color:var(--acc)">${q[1]}</h2>`:`<h2 class="qt">${q[0]} <span style="color:var(--acc)">${q[1]}</span></h2>`}<p class="lead">Who guessed it first?</p>${memBtns(P(),'w')}<div class="row">${btn('none','Nobody got it')}</div><p class="note">Whoever got it explains what it means</p>`),{acts:{w:id=>{addPts(id,1);next()},none:next},back:Games})};
+ const next=()=>{i++;if(i>=qs.length){qs=shuffle(src);i=0}ask()};
+ ask()}
+
+/* ---------- Word Chain ---------- */
+let chainCat='Any word',chainTime=15;
+function ChainSetup(){
+ const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">Word Chain</h2><p class="lead mut" style="max-width:62ch">In turn, each player says a word that starts with the last letter of the previous word. Run out of time, get it wrong or repeat a word and you are out. The last player standing is the champion.</p>
+ <h3>Word type</h3><div class="row">${CHAIN_CATS.map(c=>btn('c',c,chainCat===c?'on':'',c)).join('')}</div>
+ <h3>Time per turn</h3><div class="row">${[10,15,20].map(t=>btn('t',t+' seconds',chainTime===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','Let’s start','p','','data-af')}</div></div>`,
+ {acts:{c:c=>{chainCat=c;draw();refocus('c',c)},t:t=>{chainTime=+t;draw();refocus('t',t)},go:ChainPlay},back:Games});
+ draw()}
+function ChainPlay(){const al=shuffle(P());let idx=0,first=true;const L=pick(LET);
+ const turn=()=>{if(al.length<2)return win();const m=al[idx];
+  show(center(`${SV(first?'ch_first':'ch_turn')}<span class="tag" style="--qc:var(--teal)">${chainCat} · left ${al.length}</span><div class="row">${av(m,'xl')}<h2 class="huge" style="font-size:4.5rem">${esc(m.name)}</h2></div>
+  ${first?`<p class="lead">The first word starts with</p><div class="huge" style="font-size:6rem">${L}</div>`:`<p class="big" style="font-size:2.2rem">A word starting with the last letter of the previous word</p>`}
+  <div class="huge" id="cd" style="font-size:3.5rem"></div><div class="tbar"><i id="tb"></i></div><div class="row">${btn('ok','Said a good word','p','','data-af')}${btn('bad','Wrong or repeated')}</div>`),{acts:{ok:()=>{first=false;idx=(idx+1)%al.length;turn()},bad:()=>out(m,'Wrong')},back:Games});
+  countdown(chainTime,()=>out(m,'Out of time'))};
+ const out=(m,why)=>{const k=al.indexOf(m);al.splice(k,1);idx=al.length?k%al.length:0;
+  show(center(`${SV('ch_out')}${av(m,'xl')}<h2 class="big">${esc(m.name)} is out!</h2><p class="lead mut">${why}. The next player continues from the last good word.</p><div class="row">${btn('ok',al.length>1?'Continue':'Who’s the champion?','p','','data-af')}</div>`),{acts:{ok:turn},back:Games})};
+ const win=()=>{const m=al[0];addPts(m.id,2);show(center(`${SV('ch_win')}<p class="lead mut">Chain champion</p>${av(m,'xl')}<h2 class="huge" style="font-size:5rem">${esc(m.name)}</h2><span class="tag">+2 points</span>${endRow('New round')}`),{acts:{again:ChainPlay},back:Games})};
+ turn()}
+
+/* ---------- Who Am I? ---------- */
+let guessCats=['Animals','Jobs','Around the house'],guessTime=90;
+function GuessSetup(){const cats=Object.keys(SPY);
+ const draw=()=>show(`<div class="scr">${bar()}<h2 class="big">Who Am I?</h2><p class="lead mut" style="max-width:62ch">One player turns their back to the screen and the others see the word. They ask yes-or-no questions (Am I an animal? Do I live in the sea?) to find out what they are before time runs out.</p>
+ <h3>Topics</h3><div class="row">${cats.map(c=>btn('cat',c,guessCats.indexOf(c)>-1?'on':'',c)).join('')}</div>
+ <h3>Time</h3><div class="row">${[60,90,120].map(t=>btn('t',t+' seconds',guessTime===t?'on':'',t)).join('')}</div><div class="row acts">${btn('go','Let’s start','p','','data-af')}</div></div>`,
+ {acts:{cat:c=>{if(guessCats.indexOf(c)>-1){if(guessCats.length>1)guessCats=guessCats.filter(x=>x!==c)}else guessCats.push(c);draw();refocus('cat',c)},t:t=>{guessTime=+t;draw();refocus('t',t)},go:()=>GuessTurn(shuffle(P()),0)},back:Games});
+ draw()}
+function GuessTurn(order,i){const g=order[i%order.length],nx=order[(i+1)%order.length],cat=pick(guessCats);let w=pick(SPY[cat]);
+ const res=ok=>show(center(`${SV(ok?'w_bravo':'timeout')}<h2 class="big">${ok?`Bravo ${esc(g.name)}! +1`:'Didn’t get it'}</h2><p class="lead mut">${cat}</p><div class="huge">${w}</div><div class="row">${btn('n',`Turn for ${esc(nx.name)}`,'p','','data-af')}${btn('games','Games')}</div>`),{acts:{n:()=>GuessTurn(order,i+1)},back:Games});
+ const play=()=>{show(center(`${SV('g_play')}<p class="lead mut">${esc(g.name)} asks, and you answer yes or no</p><div class="huge" id="cd" style="font-size:4.5rem"></div><div class="tbar"><i id="tb"></i></div><p class="note">Word: <b style="font-size:1.6rem;color:var(--ink)">${w}</b></p><div class="row">${btn('ok','Got it!','p','','data-af')}${btn('no','Give up')}</div>`),{acts:{ok:()=>{addPts(g.id,1);res(true)},no:()=>res(false)},back:Games});countdown(guessTime,()=>res(false))};
+ const see=()=>show(center(`<p class="lead mut">${esc(g.name)} don’t look!</p><span class="tag" style="--qc:var(--teal)">${cat}</span><div class="huge">${w}</div><div class="row acts">${btn('go','Got it, start the clock','p','','data-af')}${btn('swap','We don’t know it, change it')}</div>`),{acts:{go:play,swap:()=>{let n=w;while(n===w)n=pick(SPY[cat]);w=n;see()}},back:Games});
+ show(center(`${SV('g_turn')}<p class="lead mut">Turn:</p>${av(g,'xl')}<h2 class="big">${esc(g.name)} is guessing</h2><p class="lead">${esc(g.name)} turns their back to the screen, everyone else looks</p><div class="row">${btn('see','Show us the word','p','','data-af')}</div>`),{acts:{see},back:Games})}
+
+function Board(){const sc=id=>S.scores[id]||0,ms=M().slice().sort((a,b)=>sc(b.id)-sc(a.id)),mx=Math.max(1,...ms.map(m=>sc(m.id)));let armed=false;
+ show(`<div class="scr">${bar()}<h2 class="big">Scoreboard</h2><div class="lb">${ms.map((m,i)=>`<div class="lrow"><b class="rk">${i+1}</b><span class="nm">${av(m)}${esc(m.name)}</span><span class="meter"><i style="width:${sc(m.id)/mx*100}%;--c:${m.color}"></i></span><b class="pts">${sc(m.id)}</b></div>`).join('')||'<p class="mut">No one in the family yet.</p>'}</div>
+ <div class="row acts">${btn('games','Games','p','','data-af')}${btn('reset','Reset scores')}</div><p class="note">Points add up across all games until you reset them.</p></div>`,
+ {acts:{reset:(v,b)=>{if(!armed){armed=true;b.textContent='Sure? Press again';return}S.scores={};save();Board()}},back:Home})}
 
 Home();
 }
