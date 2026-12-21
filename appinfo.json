@@ -1,10 +1,10 @@
 {
   "id": "com.family.qaada",
-  "version": "2.0.3",
+  "version": "2.4.2",
   "vendor": "Family",
   "type": "web",
   "main": "index.html",
-  "title": "قعدة العيلة",
+  "title": "جلسة العائلة",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
   "bgColor": "#24112d",
