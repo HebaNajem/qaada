@@ -356,7 +356,7 @@ let PRAY=null;const praying=()=>PRAY&&AU===PRAY&&!PRAY.paused&&!PRAY.ended;
 const prayed=a=>{PRAY=a;try{a.addEventListener('ended',()=>{if(AU!==a)return;const sv=app.querySelector('[data-say]'),k=sv&&sv.getAttribute('data-say');if(k&&k!=='dua1'&&k!=='dua2')say(k)})}catch(e){}};
 const DK='qaada-dua',duaDone=()=>{try{return Date.now()-(+localStorage.getItem(DK)||0)<3*3600e3}catch(e){return false}},duaMark=()=>{try{localStorage.setItem(DK,Date.now())}catch(e){}};
 const LOCAL=location.protocol==='file:'||!!window.PalmSystem;
-const vsrc=k=>LOCAL?AUD+k+'.mp3':((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=8');
+const vsrc=k=>LOCAL?AUD+k+'.mp3':((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=9');
 let WAC=null;const wac=()=>{try{WAC=WAC||new(window.AudioContext||window.webkitAudioContext)();if(WAC.resume&&WAC.state==='suspended')WAC.resume()}catch(e){}return WAC};
 const WAB={};const b64buf=d=>{const s=atob(d.slice(d.indexOf(',')+1)),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer};
 function WAud(k){const me=this,L={ended:[],playing:[],error:[]};let src=null,dead=false,bad=false;me.wa=1;me.paused=true;me.ended=false;me.onerror=null;
@@ -372,7 +372,7 @@ function WAud(k){const me=this,L={ended:[],playing:[],error:[]};let src=null,dea
 const mkAud=k=>LOCAL&&(window.AudioContext||window.webkitAudioContext)?new WAud(k):new Audio(vsrc(k));
 const toFile=(a,k,t)=>{if(AU!==a)return false;if(!a.wa)return false;const b=new Audio(AUD+k+'.mp3');AU=b;if(PRAY===a)prayed(b);b.onerror=()=>{if(AU===b&&t)tts(t)};const p=b.play();if(p&&p.catch)p.catch(()=>{});return true};
 function greet(){if(S.noVoice||duaDone())return;try{const a=mkAud('dua1');AU=a;prayed(a);a.onerror=()=>toFile(a,'dua1');const later=()=>{document.removeEventListener('keydown',later,true);document.removeEventListener('click',later,true);if(AU===a)say('dua1')};const p=a.play();if(p&&p.then)p.then(duaMark,()=>{});if(p&&p.catch)p.catch(()=>{document.addEventListener('keydown',later,true);document.addEventListener('click',later,true)})}catch(e){}}
-try{const vs=document.createElement('script');vs.src='voice-ar.js?v=8';if(LOCAL)vs.src=String(vs.src).split('?')[0];vs.onload=vs.onerror=()=>setTimeout(greet,300);document.head.appendChild(vs)}catch(e){}
+try{const vs=document.createElement('script');vs.src='voice-ar.js?v=9';if(LOCAL)vs.src=String(vs.src).split('?')[0];vs.onload=vs.onerror=()=>setTimeout(greet,300);document.head.appendChild(vs)}catch(e){}
 const VOK=/^(dua[12]|s_|m_|t_|w_turn$|w_play$|pass$|g_turn$|g_play$)/;
 function say(k){if(S.noVoice||!k||!VOK.test(k))return;const pr=k==='dua1'||k==='dua2';if(!pr&&praying())return;const t=VO[k];if(!t&&!pr)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc(k,pr?null:t);if(pr)prayed(AU);if(k==='dua1')duaMark()}catch(e){if(!pr)tts(t)}}
 function hush(){try{if(AU)AU.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
@@ -894,7 +894,7 @@ let PRAY=null;const praying=()=>PRAY&&AU===PRAY&&!PRAY.paused&&!PRAY.ended;
 const prayed=a=>{PRAY=a;try{a.addEventListener('ended',()=>{if(AU!==a)return;const sv=app.querySelector('[data-say]'),k=sv&&sv.getAttribute('data-say');if(k&&k!=='dua1'&&k!=='dua2')say(k)})}catch(e){}};
 const DK='qaada-dua',duaDone=()=>{try{return Date.now()-(+localStorage.getItem(DK)||0)<3*3600e3}catch(e){return false}},duaMark=()=>{try{localStorage.setItem(DK,Date.now())}catch(e){}};
 const LOCAL=location.protocol==='file:'||!!window.PalmSystem;
-const vsrc=k=>LOCAL?AUD+k+'.mp3':((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=8');
+const vsrc=k=>LOCAL?AUD+k+'.mp3':((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=9');
 let WAC=null;const wac=()=>{try{WAC=WAC||new(window.AudioContext||window.webkitAudioContext)();if(WAC.resume&&WAC.state==='suspended')WAC.resume()}catch(e){}return WAC};
 const WAB={};const b64buf=d=>{const s=atob(d.slice(d.indexOf(',')+1)),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer};
 function WAud(k){const me=this,L={ended:[],playing:[],error:[]};let src=null,dead=false,bad=false;me.wa=1;me.paused=true;me.ended=false;me.onerror=null;
@@ -910,7 +910,7 @@ function WAud(k){const me=this,L={ended:[],playing:[],error:[]};let src=null,dea
 const mkAud=k=>LOCAL&&(window.AudioContext||window.webkitAudioContext)?new WAud(k):new Audio(vsrc(k));
 const toFile=(a,k,t)=>{if(AU!==a)return false;if(!a.wa)return false;const b=new Audio(AUD+k+'.mp3');AU=b;if(PRAY===a)prayed(b);b.onerror=()=>{if(AU===b&&t)tts(t)};const p=b.play();if(p&&p.catch)p.catch(()=>{});return true};
 function greet(){if(S.noVoice||duaDone())return;try{const a=mkAud('dua1');AU=a;prayed(a);a.onerror=()=>toFile(a,'dua1');const later=()=>{document.removeEventListener('keydown',later,true);document.removeEventListener('click',later,true);if(AU===a)say('dua1')};const p=a.play();if(p&&p.then)p.then(duaMark,()=>{});if(p&&p.catch)p.catch(()=>{document.addEventListener('keydown',later,true);document.addEventListener('click',later,true)})}catch(e){}}
-try{const vs=document.createElement('script');vs.src='voice-en.js?v=8';if(LOCAL)vs.src=String(vs.src).split('?')[0];vs.onload=vs.onerror=()=>setTimeout(greet,300);document.head.appendChild(vs)}catch(e){}
+try{const vs=document.createElement('script');vs.src='voice-en.js?v=9';if(LOCAL)vs.src=String(vs.src).split('?')[0];vs.onload=vs.onerror=()=>setTimeout(greet,300);document.head.appendChild(vs)}catch(e){}
 const VOK=/^(dua[12]|s_|m_|t_|w_turn$|w_play$|pass$|g_turn$|g_play$)/;
 function say(k){if(S.noVoice||!k||!VOK.test(k))return;const pr=k==='dua1'||k==='dua2';if(!pr&&praying())return;const t=VO[k];if(!t&&!pr)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc(k,pr?null:t);if(pr)prayed(AU);if(k==='dua1')duaMark()}catch(e){if(!pr)tts(t)}}
 function hush(){try{if(AU)AU.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
@@ -1431,7 +1431,7 @@ let PRAY=null;const praying=()=>PRAY&&AU===PRAY&&!PRAY.paused&&!PRAY.ended;
 const prayed=a=>{PRAY=a;try{a.addEventListener('ended',()=>{if(AU!==a)return;const sv=app.querySelector('[data-say]'),k=sv&&sv.getAttribute('data-say');if(k&&k!=='dua1'&&k!=='dua2')say(k)})}catch(e){}};
 const DK='qaada-dua',duaDone=()=>{try{return Date.now()-(+localStorage.getItem(DK)||0)<3*3600e3}catch(e){return false}},duaMark=()=>{try{localStorage.setItem(DK,Date.now())}catch(e){}};
 const LOCAL=location.protocol==='file:'||!!window.PalmSystem;
-const vsrc=k=>LOCAL?AUD+k+'.mp3':((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=8');
+const vsrc=k=>LOCAL?AUD+k+'.mp3':((window.VOICE&&VOICE[k])||AUD+k+'.mp3?v=9');
 let WAC=null;const wac=()=>{try{WAC=WAC||new(window.AudioContext||window.webkitAudioContext)();if(WAC.resume&&WAC.state==='suspended')WAC.resume()}catch(e){}return WAC};
 const WAB={};const b64buf=d=>{const s=atob(d.slice(d.indexOf(',')+1)),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer};
 function WAud(k){const me=this,L={ended:[],playing:[],error:[]};let src=null,dead=false,bad=false;me.wa=1;me.paused=true;me.ended=false;me.onerror=null;
@@ -1447,7 +1447,7 @@ function WAud(k){const me=this,L={ended:[],playing:[],error:[]};let src=null,dea
 const mkAud=k=>LOCAL&&(window.AudioContext||window.webkitAudioContext)?new WAud(k):new Audio(vsrc(k));
 const toFile=(a,k,t)=>{if(AU!==a)return false;if(!a.wa)return false;const b=new Audio(AUD+k+'.mp3');AU=b;if(PRAY===a)prayed(b);b.onerror=()=>{if(AU===b&&t)tts(t)};const p=b.play();if(p&&p.catch)p.catch(()=>{});return true};
 function greet(){if(S.noVoice||duaDone())return;try{const a=mkAud('dua1');AU=a;prayed(a);a.onerror=()=>toFile(a,'dua1');const later=()=>{document.removeEventListener('keydown',later,true);document.removeEventListener('click',later,true);if(AU===a)say('dua1')};const p=a.play();if(p&&p.then)p.then(duaMark,()=>{});if(p&&p.catch)p.catch(()=>{document.addEventListener('keydown',later,true);document.addEventListener('click',later,true)})}catch(e){}}
-try{const vs=document.createElement('script');vs.src='voice-tr.js?v=3';if(LOCAL)vs.src=String(vs.src).split('?')[0];vs.onload=vs.onerror=()=>setTimeout(greet,300);document.head.appendChild(vs)}catch(e){}
+try{const vs=document.createElement('script');vs.src='voice-tr.js?v=4';if(LOCAL)vs.src=String(vs.src).split('?')[0];vs.onload=vs.onerror=()=>setTimeout(greet,300);document.head.appendChild(vs)}catch(e){}
 const VOK=/^(dua[12]|s_|m_|t_|w_turn$|w_play$|pass$|g_turn$|g_play$)/;
 function say(k){if(S.noVoice||!k||!VOK.test(k))return;const pr=k==='dua1'||k==='dua2';if(!pr&&praying())return;const t=VO[k];if(!t&&!pr)return tts(k);try{if(AU){AU.onerror=null;AU.pause()}playSrc(k,pr?null:t);if(pr)prayed(AU);if(k==='dua1')duaMark()}catch(e){if(!pr)tts(t)}}
 function hush(){try{if(AU)AU.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
